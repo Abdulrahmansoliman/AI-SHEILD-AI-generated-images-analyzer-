@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import tempfile
 from model_catalog import MODELS, DEFAULT_MODEL, model_info
+from workspace_state import WorkspaceState
 
 import gradio as gr
 import pandas as pd
@@ -15,7 +16,7 @@ from PIL import Image
 
 from ui import (NAV, HERO, UPLOAD_HEADING, EMPTY_REPORT, EMPTY_EVIDENCE,
                 HOW_IT_WORKS, BRANCH_INFO, summary_html, ready_html, error_html,
-                evidence_html, safe_score, icon)
+                evidence_html, safe_score, score_text, loading_html, icon)
 
 SPACE_DIR = Path(__file__).resolve().parent
 DEFAULT_THRESHOLD = MODELS[DEFAULT_MODEL]['threshold']
@@ -34,11 +35,26 @@ def percent(value):
     return "N/A" if value is None else f"{value:.1%}"
 
 
+def valid_threshold(value):
+    threshold = safe_score(value)
+    if threshold is None:
+        raise ValueError("Decision threshold must be between 0 and 1")
+    return threshold
+
+
+def validate_result(result, model_id=None):
+    if safe_score(result.final_prob_fake) is None:
+        raise ValueError("Detector returned an invalid score")
+    model_info(result.model_id)
+    if model_id is not None and result.model_id != model_id:
+        raise ValueError("Detector result does not match the selected model")
+
+
 def branch_frame(result):
     rows = []
     for key, branch in result.branches.items():
         name, subtitle, unit, explanation = BRANCH_INFO.get(key, (branch.name, "Model", "Score", "Supporting signal."))
-        rows.append({"branch": name, "value": percent(branch.score), "value type": unit,
+        rows.append({"branch": name, "value": score_text(branch.score), "value type": unit,
                      "status": branch.status, "how to read it": explanation})
     return pd.DataFrame(rows)
 
@@ -51,6 +67,8 @@ def feature_frame(result):
 
 
 def final_frame(result, decision_threshold):
+    validate_result(result)
+    decision_threshold = valid_threshold(decision_threshold)
     return pd.DataFrame([{'model': result.model_name, 'AI-generation score': result.final_prob_fake,
                          'decision': 'Likely AI-generated' if result.final_prob_fake >= float(decision_threshold) else 'Below AI threshold',
                          'threshold': float(decision_threshold), 'detector ID': result.detector_id}])
@@ -69,14 +87,13 @@ def predict(image: str | Image.Image, decision_threshold: float, model_id=DEFAUL
     if image is None:
         return error_html("Choose an image first, then select Analyze image."), None, *[pd.DataFrame() for _ in range(4)], None
     try:
-        threshold = float(decision_threshold)
-        info = model_info(model_id)
-        if safe_score(threshold) is None or not 0 <= threshold <= 1:
-            raise ValueError("Invalid threshold")
+        threshold = valid_threshold(decision_threshold)
+        model_info(model_id)
         progress(.05, desc="Preparing the models · first analysis can take longer")
         engine = load_engine()
         progress(.22, desc="Examining forensic signals and visual context")
         result = engine.predict(image, model_id)
+        validate_result(result, model_id)
         progress(.92, desc="Putting your evidence together")
         output = (summary_html(result, threshold), image, final_frame(result, threshold),
                   branch_frame(result), feature_frame(result), metrics_frame(model_id), result)
@@ -99,6 +116,8 @@ def update_threshold(result, decision_threshold):
 
 
 def report_data(result, threshold):
+    validate_result(result)
+    threshold = valid_threshold(threshold)
     return {
         "application": "AI Shield", "model": result.model_name, "model_id": result.model_id,
         "detector_id": result.detector_id, "identity": result.identity,
@@ -130,32 +149,104 @@ def on_image_change(image):
     return ready_html(image), None, EMPTY_EVIDENCE, gr.update(value=None, interactive=False), *[pd.DataFrame() for _ in range(4)]
 
 
-def clear_image(model_id):
-    return None, model_info(model_id)['threshold']
-
-
-def on_model_change(model_id, image):
-    info = model_info(model_id)
-    return (gr.update(value=info['threshold'], info=f"Validation default: {info['threshold']:.6f}. Lower values flag more images."),
-            info['description'], *on_image_change(image))
-
-
 def original_upload(data):
     # Preserve the exact uploaded bytes: the adapted VAE seeds its draw from the
     # file hash, and each detector has its own frozen orientation preprocessing.
     if data is None:
         return None
-    with Image.open(data.path) as source:
-        source.verify()
+    # Validate in the UI/prediction callbacks, so unreadable files also clear
+    # the previous result instead of failing before invalidation can run.
     return data.path
 
 
-def set_busy():
-    return tuple(gr.update(interactive=False) for _ in range(5))
+def controls(busy=False):
+    updates = {component: gr.update(interactive=not busy) for component in
+               (image_input, clear_button, threshold_slider, model_choice, reset_threshold)}
+    updates[run_button] = gr.update(interactive=not busy, value="Analyzing image…" if busy else "Analyze image")
+    return updates
 
 
-def set_ready():
-    return tuple(gr.update(interactive=True) for _ in range(5))
+def cleared_report(html):
+    return {result_html: html, evidence_output: EMPTY_EVIDENCE,
+            download_report: gr.update(value=None, interactive=False),
+            **{table: pd.DataFrame() for table in
+               (final_score_output, branch_output, feature_output, metrics_output)}}
+
+
+def image_changed(image, model_id, workspace):
+    workspace.invalidate(image, model_id)
+    return {**cleared_report(ready_html(image)), **controls()}
+
+
+def model_changed(model_id, image, workspace):
+    info = model_info(model_id)
+    return {**image_changed(image, model_id, workspace),
+            threshold_slider: gr.update(value=info['threshold'], interactive=True,
+                info=f"Model default: {info['threshold']:.6f}. Changing it updates the decision without rerunning the model."),
+            model_description: info['description']}
+
+
+def clear_workspace(model_id, workspace):
+    # Clearing an image never changes a user's chosen threshold.
+    return {**image_changed(None, model_id, workspace), image_input: gr.update(value=None, interactive=True)}
+
+
+def threshold_changed(threshold, model_id, image, workspace):
+    revision, selected_image, selected_model, result = workspace.snapshot()
+    if selected_model != model_id or selected_image != image or result is None:
+        return {result_html: gr.skip()}
+    try:
+        threshold = valid_threshold(threshold)
+        evidence, download = build_details(result, threshold)
+        updates = {result_html: summary_html(result, threshold), final_score_output: final_frame(result, threshold),
+                   evidence_output: evidence, download_report: download}
+    except Exception:
+        logger.exception("Could not update the decision threshold")
+        updates = cleared_report(error_html("Choose a threshold between 0 and 1, then analyze the image again."))
+    return updates if workspace.is_current(revision) else {result_html: gr.skip()}
+
+
+def reset_model_threshold(model_id, image, workspace):
+    threshold = model_info(model_id)['threshold']
+    return {**threshold_changed(threshold, model_id, image, workspace),
+            threshold_slider: gr.update(value=threshold)}
+
+
+def recover_ui(workspace):
+    _, image, model, _ = workspace.snapshot()
+    workspace.invalidate(image, model)
+    return {**cleared_report(error_html("The request could not finish. Check your connection, then try Analyze image again.")),
+            **controls()}
+
+
+def analyze_ui(image, threshold, model_id, workspace):
+    """One lifecycle owns loading, details, download and unlocking the controls."""
+    revision = workspace.invalidate(image, model_id)
+    if image is None:
+        yield {**cleared_report(error_html("Choose an image first, then select Analyze image.")), **controls()}
+        return
+    try:
+        info = model_info(model_id)
+        threshold = valid_threshold(threshold)
+        yield {**cleared_report(loading_html(info['name'])), **controls(busy=True)}
+        # Original bytes, orientation and model preprocessing are unchanged.
+        with Image.open(image) as uploaded:
+            uploaded.verify()
+        html, _, final, branches, features, metrics, result = predict(image, threshold, model_id)
+        if not workspace.is_current(revision):
+            yield {result_html: gr.skip()}
+            return
+        evidence, download = build_details(result, threshold)
+        updates = {result_html: html, evidence_output: evidence, download_report: download,
+                   final_score_output: final, branch_output: branches, feature_output: features,
+                   metrics_output: metrics, **controls()}
+        if workspace.commit(revision, result):
+            yield updates
+    except Exception:
+        logger.exception("Analysis UI failed")
+        if workspace.commit(revision, None):
+            yield {**cleared_report(error_html("We couldn't read the image or finish its report. Choose a valid JPG, PNG or WebP, or retry this image.")),
+                   **controls()}
 
 
 theme = gr.themes.Base(primary_hue="blue", neutral_hue="slate", font=[gr.themes.GoogleFont("DM Sans"), "sans-serif"]).set(
@@ -169,6 +260,7 @@ theme = gr.themes.Base(primary_hue="blue", neutral_hue="slate", font=[gr.themes.
 
 with gr.Blocks(css=CSS, theme=theme, title="AI Shield · See what the eye misses", delete_cache=(3600, 3600)) as demo:
     result_state = gr.State(value=None)
+    workspace_state = gr.State(value=WorkspaceState())
     if os.getenv("AI_SHIELD_LOCAL_PREVIEW") == "1":
         gr.HTML('<div class="local-preview-note">Local preview of AI Shield</div>')
     gr.HTML(NAV, elem_id="site-navigation")
@@ -196,6 +288,7 @@ with gr.Blocks(css=CSS, theme=theme, title="AI Shield · See what the eye misses
     with gr.Accordion("Analysis settings", open=False, elem_id="analysis-settings"):
         threshold_slider = gr.Slider(0, 1, value=DEFAULT_THRESHOLD, step=.01, label="Decision threshold", 
                                     info=f"Validation default: {DEFAULT_THRESHOLD:.6f}. A lower threshold flags more images. Changing it updates the decision without rerunning the model.", elem_id="threshold-slider")
+        reset_threshold = gr.Button("Reset to this model's default", size="sm", elem_id="reset-threshold")
 
     gr.HTML('<div class="evidence-heading"><div><span class="small-label">The detail behind the decision</span><h2>A few different perspectives.</h2></div><p>Each model looks for a different kind of signal.</p></div>')
     evidence_output = gr.HTML(EMPTY_EVIDENCE, elem_id="evidence-output")
@@ -216,22 +309,35 @@ with gr.Blocks(css=CSS, theme=theme, title="AI Shield · See what the eye misses
     image_preview = gr.Image(type="pil", interactive=False, visible=False)
     gr.HTML(HOW_IT_WORKS, elem_id="about-sections")
 
-    busy_event = run_button.click(set_busy, outputs=[image_input, run_button, clear_button, threshold_slider, model_choice], queue=False, show_progress="hidden", api_name=False)
-    predict_event = busy_event.then(predict, inputs=[image_input, threshold_slider, model_choice],
-        outputs=[result_html, image_preview, final_score_output, branch_output, feature_output, metrics_output, result_state],
-        api_name="predict", concurrency_limit=1, concurrency_id="model-inference", show_progress_on=[result_html])
-    predict_event.then(set_ready, outputs=[image_input, run_button, clear_button, threshold_slider, model_choice], queue=False, show_progress="hidden", api_name=False).then(
-        build_details, inputs=[result_state, threshold_slider], outputs=[evidence_output, download_report], show_progress="hidden", api_name=False)
-    threshold_slider.change(update_threshold, inputs=[result_state, threshold_slider], outputs=[result_html, final_score_output],
-                            api_name="update_threshold", show_progress="hidden").then(build_details, inputs=[result_state, threshold_slider],
-                            outputs=[evidence_output, download_report], show_progress="hidden", api_name=False)
-    image_input.change(on_image_change, inputs=image_input,
-        outputs=[result_html, result_state, evidence_output, download_report, final_score_output, branch_output, feature_output, metrics_output],
+    ui_outputs = [result_html, evidence_output, download_report, final_score_output, branch_output,
+                  feature_output, metrics_output, image_input, run_button, clear_button,
+                  threshold_slider, model_choice, reset_threshold, model_description]
+    # UI events return all affected components together. No later callback can
+    # reattach an old report after the user changes images or detectors.
+    ui_event = run_button.click(analyze_ui, inputs=[image_input, threshold_slider, model_choice, workspace_state],
+        outputs=ui_outputs, api_name=False, concurrency_limit=12, trigger_mode="once", show_progress="hidden")
+    ui_event.failure(recover_ui, inputs=workspace_state, outputs=ui_outputs, queue=False,
+                     show_progress="hidden", api_name=False)
+    threshold_slider.input(threshold_changed, inputs=[threshold_slider, model_choice, image_input, workspace_state],
+        outputs=ui_outputs, trigger_mode="always_last", show_progress="hidden", api_name=False)
+    image_input.input(image_changed, inputs=[image_input, model_choice, workspace_state],
+        outputs=ui_outputs, queue=False, show_progress="hidden", api_name=False)
+    model_choice.input(model_changed, inputs=[model_choice, image_input, workspace_state],
+        outputs=ui_outputs, queue=False, trigger_mode="always_last", show_progress="hidden", api_name=False)
+    clear_button.click(clear_workspace, inputs=[model_choice, workspace_state], outputs=ui_outputs,
         queue=False, show_progress="hidden", api_name=False)
-    model_choice.change(on_model_change, inputs=[model_choice, image_input],
-        outputs=[threshold_slider, model_description, result_html, result_state, evidence_output, download_report,
-                 final_score_output, branch_output, feature_output, metrics_output], queue=False, show_progress="hidden", api_name=False)
-    clear_button.click(clear_image, inputs=model_choice, outputs=[image_input, threshold_slider], queue=False, show_progress="hidden", api_name=False)
+    reset_threshold.click(reset_model_threshold, inputs=[model_choice, image_input, workspace_state],
+        outputs=ui_outputs, show_progress="hidden", api_name=False)
+
+    # Keep the existing public API shape, without re-encoding a hidden image on
+    # every browser analysis. Its state is separate from the interactive flow.
+    api_button = gr.Button(visible=False)
+    api_button.click(predict, inputs=[image_input, threshold_slider, model_choice],
+        outputs=[result_html, image_preview, final_score_output, branch_output, feature_output, metrics_output, result_state],
+        api_name="predict", concurrency_limit=1, concurrency_id="model-inference", show_progress="hidden")
+    api_threshold_button = gr.Button(visible=False)
+    api_threshold_button.click(update_threshold, inputs=[result_state, threshold_slider],
+        outputs=[result_html, final_score_output], api_name="update_threshold", show_progress="hidden")
 
 if __name__ == "__main__":
     load_engine().start_background()

@@ -6,6 +6,7 @@
 !styles.css
 !model_catalog.py
 !inference_runtime.py
+!workspace_state.py
 !inference_worker.py
 !two_model_inference.py
 !verify_assets.py

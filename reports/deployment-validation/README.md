@@ -9,6 +9,16 @@ These are saved results from the 7 December 2026 release at [https://ai-shield.b
 | `http-parity.json` | Strict GPU-score comparison: two adapted-model fixtures failed the 0.001 tolerance; all reference classifications matched |
 | `numerical-validation.json` | CPU FP32 versus training-GPU TF32 investigation; production arithmetic unchanged |
 | `azure-browser-validation.json` | Upload, model switching, report downloads, dark theme and mobile layout passed on the temporary staging app |
+| `ui-v3-cpu-parity.json` | Final UI release: all 13 public predictions exactly match the saved CPU baseline |
+| `ui-v3-public-lifecycle.json` | Live queue/loading, custom threshold, clear, model switching, report downloads and switching back passed |
+| `ui-v3-local-lifecycle.json` | The packaged app passed the same interaction flow locally with both real detectors |
+
+The UI release also passed 17 frontend regression tests covering stale responses,
+bad inputs, worker timeouts, report failures and session isolation. Native Chrome
+checks covered upload, detector switching and 573/1280-pixel window layouts.
+Loading-frame delivery was checked through the streaming protocol; native capture
+was unreliable while the page was busy. See [the interaction notes](../../deployment/azure/README.md#interactive-analysis-flow)
+and [deployment record](../../deployment/azure/azure-deployment.json).
 
 The temporary staging app in the browser record has since been deleted. The final
 production release and image digest are recorded in

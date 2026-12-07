@@ -93,8 +93,10 @@ body{margin:0;background:var(--shield-canvas);color:var(--shield-ink)}
 /* Anchor Gradio's waiting/progress overlay to the report, including on mobile. */
 #result-container{position:relative!important;isolation:isolate;overflow:hidden!important;flex:1 0 auto!important;min-height:425px;border-radius:16px!important}
 #result-container>.html-container{height:auto!important;display:flex;flex-direction:column}
+#result-container>.html-container>.prose{display:flex;flex-direction:column;flex:1}
+#result-container .analysis-report{flex:1; height:auto}
 #download-report{flex:0 0 auto!important}
-#result-container .wrap{position:absolute!important;inset:0!important;border-radius:16px;background:rgba(17,24,35,.96)!important;z-index:2}
+#result-container .wrap{border-radius:16px}
 #result-container .progress-text,#result-container .progress-bar{color:#ecf2fc!important}
 #result-container .progress-text{white-space:normal!important;text-align:center;padding:0 20px;line-height:1.5}
 
@@ -112,3 +114,57 @@ body{margin:0;background:var(--shield-canvas);color:var(--shield-ink)}
 #model-description p { color: #b5c3d6 !important; font-size: 14px; line-height: 1.6; }
 .selected-detector { color: #a7cbff !important; font-size: 13px !important; line-height: 1.5; margin: 0 0 12px !important; }
 @media (max-width: 600px) { #model-selector .wrap { flex-direction: column; } #model-selector label { width: 100%; } }
+
+/* Motion belongs to the analysis, not the page furniture. The report keeps
+   its space while work runs; transform/opacity animations do not move layout. */
+#upload-panel { transition:border-color 180ms ease!important; }
+#upload-panel:focus-within { border-color:#647f9f!important; }
+#model-selector label { transition:background 180ms ease,border-color 180ms ease,box-shadow 180ms ease!important; }
+#model-selector label:has(input:checked) { box-shadow:inset 3px 0 0 var(--shield-blue); }
+#model-selector label:has(input:disabled) { cursor:wait; opacity:.72; }
+#analyze-button:active:not(:disabled),#clear-button:active:not(:disabled) { transform:translateY(1px); }
+#reset-threshold { min-height:44px!important; margin:4px 8px 8px!important; width:fit-content!important; padding:10px 16px!important; border:1px solid #53647e!important; border-radius:8px!important; color:var(--shield-blue)!important; background:transparent!important; font-size:13px!important; }
+#reset-threshold:hover:not(:disabled) { background:var(--shield-raised)!important; }
+.loading-report { border-color:#526f96; }
+.working-pill { color:var(--shield-blue); background:#20334d; border-color:#415d80; }
+.working-dot { width:6px; height:6px; border-radius:50%; background:currentColor; animation:shield-pulse 1.8s ease-in-out infinite; }
+.loading-report .report-empty-content { gap:0; padding:28px 0; }
+.loading-report .report-empty-content h3 { font-size:24px; max-width:280px; text-wrap:balance; }
+.loading-report .report-empty-content .loading-detector { color:var(--shield-blue); font-size:13px; margin:0 0 14px; }
+.loading-report .report-empty-content p { max-width:330px; }
+.loading-report .report-bottom { text-align:center; font-size:11px; }
+.scan-stage { position:relative; isolation:isolate; display:grid; place-items:center; width:152px; height:152px; margin-bottom:28px; overflow:hidden; border-radius:20px; background:#0d1929; }
+.scan-grid { position:absolute; inset:0; background:linear-gradient(#8db9ed16 1px,transparent 1px) 0 0/19px 19px,linear-gradient(90deg,#8db9ed16 1px,transparent 1px) 0 0/19px 19px; }
+.scan-shield { display:grid; place-items:center; width:76px; height:84px; border:1px solid #526f96; border-radius:19px; background:#1b2e49; color:#c2d9fa; }
+.scan-beam { position:absolute; left:0; right:0; top:0; height:45%; border-bottom:1px solid #a9e6f4; background:linear-gradient(transparent,#9edaf127); transform:translateY(-100%); animation:shield-scan 2.8s ease-in-out infinite; }
+.scan-stage>i { position:absolute; width:15px; height:15px; border-color:#91b3df; border-style:solid; border-width:0; }
+.scan-stage>i:nth-of-type(1) { top:10px; left:10px; border-top-width:1px; border-left-width:1px; }
+.scan-stage>i:nth-of-type(2) { top:10px; right:10px; border-top-width:1px; border-right-width:1px; }
+.scan-stage>i:nth-of-type(3) { bottom:10px; left:10px; border-bottom-width:1px; border-left-width:1px; }
+.scan-stage>i:nth-of-type(4) { bottom:10px; right:10px; border-bottom-width:1px; border-right-width:1px; }
+.complete-report .verdict-icon,.complete-report .verdict,.complete-report .score-header { animation:shield-reveal 300ms ease-out both; }
+.complete-report .score-header { animation-delay:70ms; }
+.score-meter>span,.branch-meter>span { transform-origin:left; animation:shield-meter 450ms cubic-bezier(.2,.7,.3,1) both; }
+.score-header strong { font-variant-numeric:tabular-nums; white-space:nowrap; }
+.evidence-grid.single-evidence { grid-template-columns:1fr; }
+.single-evidence .evidence-card { display:grid; grid-template-columns:minmax(160px,1fr) minmax(0,2fr); gap:8px 32px; padding:24px; }
+.single-evidence .evidence-card-top,.single-evidence h3,.single-evidence .branch-number,.single-evidence .branch-unit,.single-evidence .branch-meter { grid-column:1; margin:0; }
+.single-evidence .evidence-card p { grid-column:2; grid-row:1/5; align-self:center; font-size:14px; margin:0; max-width:620px; }
+.single-evidence .branch-status { grid-column:2; grid-row:5; margin:0; padding-top:8px; }
+.single-evidence .branch-meter { margin-top:6px; }
+@keyframes shield-scan { 0% { transform:translateY(-100%); opacity:0; } 15% { opacity:1; } 85% { opacity:1; } 100% { transform:translateY(225%); opacity:0; } }
+@keyframes shield-pulse { 50% { opacity:.35; } }
+@keyframes shield-reveal { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:none; } }
+@keyframes shield-meter { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+@media(max-width:640px) {
+  .single-evidence .evidence-card { display:block; }
+  .single-evidence .evidence-card h3 { margin:12px 0; }
+  .single-evidence .evidence-card p { margin-top:18px; }
+  .single-evidence .branch-status { margin-top:16px; }
+  .score-header strong { font-size:28px; }
+  .loading-report .report-empty-content h3 { font-size:22px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .scan-beam { transform:translateY(65%); }
+  #analyze-button:active:not(:disabled),#clear-button:active:not(:disabled) { transform:none; }
+}

@@ -61,3 +61,26 @@ switching back, threshold defaults, stale-result clearing, JSON report identity,
 clear-image behavior, dark styling under a light browser preference, and mobile
 width. Validation records are in reports/deployment-validation. The temporary Azure
 test application is removed after the public release checks pass.
+
+UI interaction release, 7 December 2026 (ui-v3.1):
+Image: aishield682eef22.azurecr.io/ai-shield@sha256:a99a903a1b8e33e6235177c40d0ae8b48abac7cfaa1304ae94fa01b67d07ac6a
+Rollback: the immutable two-model release 7239dae9df42a5063ab5cb79e9192bbaca6b8709f9e101e4ff1449ae8177943a.
+Only app.py, ui.py, styles.css and workspace_state.py replace files in the prior
+production image. All frozen inference asset hashes passed verification.
+
+Seventeen frontend regression checks passed: loading/completion, stale results,
+custom thresholds, explicit reset, corrupt uploads, timeout recovery, invalid
+scores, report failures and independent sessions. Public session/queue checks
+passed for both detectors, downloading reports and switching back. All 13 public
+CPU-reference predictions matched exactly (maximum difference 0.0).
+
+Native Chrome checks covered upload, detector switching with the image retained,
+results, and 573/1280-pixel window layouts. The animated loading frame was verified
+through the streaming protocol; native screenshot capture was unreliable while
+the page was busy. Reduced-motion styling is included. This is regression
+coverage, not a guarantee of no remaining bugs or a new accuracy benchmark.
+
+Clear no longer resets custom thresholds. Model switching deliberately selects
+that model's validation default. Tiny nonzero scores display as <0.01%; report
+scores retain full precision. Upload size remains 20 MB, CPU/memory stay 2/4 GiB,
+and replicas remain 0-1. First use after idle or a model switch may take longer.

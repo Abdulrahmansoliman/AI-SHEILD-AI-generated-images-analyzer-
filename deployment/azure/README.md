@@ -45,8 +45,8 @@ working from that package. No automatic download of a different checkpoint occur
 From this directory, after restoring the assets:
 
 ```sh
-docker build --platform linux/amd64 -t ai-shield:models-v2 .
-docker run --rm --cpus 2 --memory 4g -p 127.0.0.1:7861:7860 ai-shield:models-v2
+docker build --platform linux/amd64 -t ai-shield:ui-v3 .
+docker run --rm --cpus 2 --memory 4g -p 127.0.0.1:7861:7860 ai-shield:ui-v3
 ```
 
 Open `http://127.0.0.1:7861`. The image includes its weights and runs offline.
@@ -70,7 +70,35 @@ scores remains recorded as failed for two adapted-model fixtures; the maximum
 score difference was 0.0017342. No inference arithmetic was changed to hide that
 difference. These fixture checks are not a new accuracy benchmark.
 
-The current UI rounds scores to one decimal percent. Very small nonzero values
-can therefore display as `0.0%`. Uploading a replacement image preserves the
-threshold; Clear and model switching restore the selected model's default.
-This snapshot preserves that behavior for the ongoing investigation.
+## Interactive analysis flow
+
+The UI-only release keeps the frozen checkpoints, preprocessing and numerical
+outputs unchanged. It adds an animated scanning state, result reveal, selected
+detector feedback and a full-width evidence card for the single CF signal.
+Animations respect the operating system's reduced-motion preference.
+
+- Uploading or removing an image clears its previous result, evidence, tables
+  and downloadable report together.
+- Switching detectors preserves the image, clears the previous analysis and
+  selects that detector's validation threshold. Select **Analyze image** to run it.
+- While analysis runs, the image stays visible and the editing controls are
+  disabled. Completion publishes the result and download together, then enables
+  the controls. Timeout, invalid-image and report-generation failures recover
+  to a retryable state. Per-session revisions discard obsolete results.
+- Clear and replacement uploads preserve a custom threshold. The explicit
+  **Reset to this model's default** button restores the selected model's default.
+- Scores display two decimal percent, using `<0.01%` or `>99.99%` near the
+  endpoints. JSON reports retain full precision. Thresholds display two decimal
+  percent; their underlying values are unchanged.
+
+Run the frontend regression tests with the pinned Gradio dependencies:
+
+```sh
+python -m unittest discover -s tests -p 'test_*.py' -v
+python tests/verify_ui_http.py http://127.0.0.1:7861 path/to/fixture.jpg ui-check.json
+```
+
+For a UI-only release, `Dockerfile.ui` extends the exact previous production
+image, copies only the four UI/state files and verifies the unchanged assets.
+It requires access to the project's private Azure registry; the regular
+`Dockerfile` remains the route for a complete build from restored assets.

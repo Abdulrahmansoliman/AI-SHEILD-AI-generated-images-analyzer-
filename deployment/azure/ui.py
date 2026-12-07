@@ -109,7 +109,31 @@ def safe_score(value) -> float | None:
         number = float(value)
     except (TypeError, ValueError):
         return None
-    return min(1.0, max(0.0, number)) if math.isfinite(number) else None
+    return number if math.isfinite(number) and 0 <= number <= 1 else None
+
+
+def score_text(value) -> str:
+    """Avoid turning a small nonzero estimate into an apparent certainty."""
+    score = safe_score(value)
+    if score is None:
+        return "Unavailable"
+    if 0 < score < .0001:
+        return "<0.01%"
+    if .9999 < score < 1:
+        return ">99.99%"
+    return f"{score:.2%}"
+
+
+def loading_html(model_name: str) -> str:
+    return f'''<section class="analysis-report loading-report" aria-label="Analysis in progress" aria-busy="true">
+      <div class="report-top"><h2>Analysis report</h2><span class="status-pill working-pill"><span class="working-dot"></span>Analyzing</span></div>
+      <div class="report-empty-content" role="status" aria-live="polite">
+        <div class="scan-stage" aria-hidden="true"><div class="scan-grid"></div><span class="scan-shield">{icon('shield', 48)}</span><div class="scan-beam"></div><i></i><i></i><i></i><i></i></div>
+        <h3>Looking beneath the surface.</h3><p class="loading-detector">{escape(model_name)}</p>
+        <p>Your image is being analyzed.<br>The first run after switching detectors can take longer.</p>
+      </div>
+      <div class="report-bottom">{icon('image', 16)}<span>Your image stays here. Results will appear automatically.</span></div>
+    </section>'''
 
 
 def summary_html(result, decision_threshold: float) -> str:
@@ -117,7 +141,8 @@ def summary_html(result, decision_threshold: float) -> str:
     if score is None:
         return error_html("The model returned an invalid score. Please try another image.")
     threshold = safe_score(decision_threshold)
-    threshold = .42 if threshold is None else threshold
+    if threshold is None:
+        return error_html("Choose a decision threshold between 0 and 1, then try again.")
     synthetic = score >= threshold
     label = "Likely AI-generated" if synthetic else "Below AI threshold"
     tone = "synthetic" if synthetic else "real"
@@ -128,10 +153,10 @@ def summary_html(result, decision_threshold: float) -> str:
       <div class="verdict-icon">{icon('scan' if synthetic else 'shield', 27)}</div>
       <p class="selected-detector">{escape(result.model_name)}</p>
       <h3 class="verdict">{label}</h3><p class="verdict-description">{description}</p>
-      <div class="score-header"><span>AI-generation score</span><strong>{score:.1%}</strong></div>
-      <div class="score-meter" role="meter" aria-label="AI-generation score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{score * 100:.1f}"><span style="width:{score * 100:.4f}%"></span><i style="left:{threshold * 100:.2f}%" title="Decision threshold: {threshold:.0%}"></i></div>
+      <div class="score-header"><span>AI-generation score</span><strong>{escape(score_text(score))}</strong></div>
+      <div class="score-meter" role="meter" aria-label="AI-generation score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{score * 100:.8f}" aria-valuetext="{escape(score_text(score))}"><span style="width:{score * 100:.6f}%"></span><i style="left:{threshold * 100:.4f}%" title="Decision threshold: {threshold:.2%}"></i></div>
       <div class="score-scale"><span>Fewer AI signals</span><span>More AI signals</span></div>
-      <div class="threshold-caption">Decision threshold <b>{threshold:.0%}</b><span>Adjust in analysis settings</span></div>
+      <div class="threshold-caption">Decision threshold <b>{threshold:.2%}</b><span>Adjust in analysis settings</span></div>
       <div class="result-caution">{icon('info', 16)}<p>A model estimate, not proof of origin. Review the evidence and source context.</p></div>
     </section>
     """
@@ -176,8 +201,8 @@ def evidence_html(result) -> str:
         name, subtitle, unit, explanation = BRANCH_INFO.get(key, (branch.name, "Model evidence", "Score", "Supporting model signal."))
         score = safe_score(branch.score)
         inactive = key == "openforensics" and not has_face
-        display = "Not applied" if inactive else (f"{score:.1%}" if score is not None else "Unavailable")
+        display = "Not applied" if inactive else score_text(score)
         width = 0 if score is None or inactive else score * 100
         note = "No valid face detected. The model’s neutral value is not evidence of manipulation." if inactive else explanation
-        cards.append(f'<article class="evidence-card"><div class="evidence-card-top"><span class="evidence-glyph">{icon("scan" if key in ("effnet", "semantic") else "layers", 18)}</span><span>{escape(subtitle)}</span></div><h3>{escape(name)}</h3><div class="branch-number {"inactive" if inactive else ""}">{display}</div><span class="branch-unit">{escape(unit)}</span><div class="branch-meter"><span style="width:{width:.2f}%"></span></div><p>{escape(note)}</p><span class="branch-status">{escape(str(branch.status))}</span></article>')
-    return '<div class="evidence-grid">' + ''.join(cards) + '</div>'
+        cards.append(f'<article class="evidence-card"><div class="evidence-card-top"><span class="evidence-glyph">{icon("scan" if key in ("effnet", "semantic") else "layers", 18)}</span><span>{escape(subtitle)}</span></div><h3>{escape(name)}</h3><div class="branch-number {"inactive" if inactive else ""}">{escape(display)}</div><span class="branch-unit">{escape(unit)}</span><div class="branch-meter"><span style="width:{width:.2f}%"></span></div><p>{escape(note)}</p><span class="branch-status">{escape(str(branch.status))}</span></article>')
+    return '<div class="evidence-grid' + (' single-evidence' if len(cards) == 1 else '') + '">' + ''.join(cards) + '</div>'

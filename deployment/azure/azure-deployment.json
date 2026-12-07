@@ -5,18 +5,18 @@
   "resource_group": "ai-shield-rg",
   "container_app": "ai-shield",
   "region": "swedencentral",
-  "image": "aishield682eef22.azurecr.io/ai-shield@sha256:7239dae9df42a5063ab5cb79e9192bbaca6b8709f9e101e4ff1449ae8177943a",
-  "rollback_image": "aishield682eef22.azurecr.io/ai-shield@sha256:6ed07277329293f42d672567cafbeb36672969a9fb1aa0c72d82188b56a02fff",
+  "image": "aishield682eef22.azurecr.io/ai-shield@sha256:a99a903a1b8e33e6235177c40d0ae8b48abac7cfaa1304ae94fa01b67d07ac6a",
+  "rollback_image": "aishield682eef22.azurecr.io/ai-shield@sha256:7239dae9df42a5063ab5cb79e9192bbaca6b8709f9e101e4ff1449ae8177943a",
   "models": [
     {
       "id": "community_forensics",
-      "name": "Community Forensics · fine-tuned",
+      "name": "Community Forensics \u00b7 fine-tuned",
       "default": true,
       "threshold": 0.6339887976646423
     },
     {
       "id": "forensic_semantic",
-      "name": "AI Shield · forensic + semantic",
+      "name": "AI Shield \u00b7 forensic + semantic",
       "default": false,
       "threshold": 0.36611184909624206
     }
@@ -29,6 +29,7 @@
   },
   "health": [
     {
+      "name": "ai-shield--latest-b0519abd-2654-4e9c-a049-9eb4e63ef254",
       "containers": [
         {
           "name": "ai-shield",
@@ -36,21 +37,45 @@
           "restartCount": 0,
           "runningState": "Running"
         }
-      ],
-      "name": "ai-shield--latest-285d75a4-3bd1-4872-b73a-a2e306431be9"
+      ]
     }
   ],
   "validation": {
     "asset_hashes_verified": true,
     "public_cpu_prediction_checks": 13,
     "public_cpu_prediction_checks_passed": true,
-    "max_cpu_reference_difference": 1.1102230246251565e-16,
-    "staging_full_browser_flow_passed": true,
+    "max_cpu_reference_difference": 0.0,
     "public_selector_rendered": true,
-    "dark_theme_and_mobile_layout_passed": true,
-    "downloaded_reports_and_original_upload_hashes_verified": true,
     "gpu_numerics_note": "All reference classifications matched. Adapted CPU/GPU probabilities differed by up to 0.0017342 due to semantic ViT TF32 versus FP32 arithmetic. Production uses ordinary CPU FP32. See numerical-validation.json and DEPLOYMENT.txt.",
-    "records_directory": "../../reports/deployment-validation"
+    "records_directory": "../../reports/deployment-validation",
+    "frontend_regression_tests_passed": 17,
+    "public_ui_session_queue_and_download_checks_passed": true,
+    "local_real_detector_switching_checks_passed": true,
+    "browser_upload_and_switch_checks_passed": true,
+    "browser_widths_reviewed": [
+      573,
+      1280
+    ],
+    "animation_streaming_verified": true,
+    "reduced_motion_css_present": true,
+    "upload_limit": "20mb",
+    "ui_release_records": [
+      "ui-v3-cpu-parity.json",
+      "ui-v3-public-lifecycle.json",
+      "ui-v3-local-lifecycle.json"
+    ],
+    "original_model_release_staging_full_browser_flow_passed": true,
+    "original_model_release_dark_theme_and_mobile_layout_passed": true,
+    "original_model_release_downloaded_reports_and_original_upload_hashes_verified": true
   },
-  "temporary_test_app_cleanup": "ai-shield-model-check deleted; only production ai-shield remains in the resource group"
+  "temporary_test_app_cleanup": "ai-shield-model-check deleted; only production ai-shield remains in the resource group",
+  "release": "ui-v3.1",
+  "source_sha256": {
+    "app.py": "b79f00295a00e57c67bc6af8aef322142d6127fa0c407f693f72bad3768be38e",
+    "ui.py": "7f7bcbfbfbe5ea8b082878f5e79da099e7aedc3d8bfb7fe8dee1c9183dfb8093",
+    "styles.css": "521302c8e3e61114740e800812b1d5546b9693b94b3357573d5e14891e31cca5",
+    "workspace_state.py": "0ce3f5681b0781931d6b9183fa9f907d66c63ead4ee48f127d2d4d4333b8ceab",
+    "model_catalog.py": "0a00bf0956dede29a48fc3014042abcd49f8b533af73b7f5d9c4920b674a20c3",
+    "inference_runtime.py": "8f3cb0b840124c5e6ddaaf6a036719a574e282a65b878b6ce9f36b5b71866e6c"
+  }
 }

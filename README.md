@@ -22,7 +22,7 @@ switch may take longer while the model loads.
 | EXIF / C2PA evidence | Implemented in the separate local backend; not yet integrated into the live Azure page |
 | FastAPI backend | Runs CF and provenance on the same upload; metadata does not change the detector score |
 | Public Hugging Face demo | **Legacy fusion model**, not the current CF/provenance backend |
-| Azure website | **Live:** dark Gradio frontend, two-model selector, model-specific thresholds and downloadable reports |
+| Azure website | **Live:** dark Gradio frontend, animated analysis feedback, two-model selector, model-specific thresholds and downloadable reports |
 | Context checking / short video | Future work |
 
 **Start here:** [Live app](https://ai-shield.blacktree-fcd1fcc5.swedencentral.azurecontainerapps.io) · [Azure deployment](deployment/azure/README.md) · [Evaluation audit](reports/model-evaluation-audit/README.md) · [Backend setup and API](docs/BACKEND.md) · [Provenance module](docs/PROVENANCE.md) · [Product design](https://docs.google.com/document/d/1vCUV068RRmIJ_LnPKz_iY6x_YcW1lcw_Dgsa3YBGGRg/edit).
@@ -75,7 +75,7 @@ Training remains in Colab; inference loads saved checkpoints on the server. The 
 - **Check source/format shortcuts:** in the held-out set, real images are JPEG and generated images are PNG. Re-encode both classes consistently, test compression/resizing, and evaluate fresh real-image sources before making broad generalization claims.
 - **Measure deployment efficiency:** recorded warm A100 medians were about 23 ms/image for CF and 183 ms/image for the adapted pipeline. These include decoding/preprocessing but exclude model loading, API and provenance. The adapted semantic path repeats inputs for consistency; host-level latency, memory and cost still need measurement.
 - **Preserve deployment verification:** both detectors are live. Thirteen CPU-reference prediction checks passed; the [saved release records](reports/deployment-validation/README.md) also retain two adapted-model failures against the stricter GPU-score tolerance (maximum difference 0.0017342). These fixture checks do not replace a fresh accuracy evaluation.
-- **Improve result interpretation:** very small nonzero scores currently round to `0.0%`; Clear and model switching restore the selected model default. The [threshold audit](reports/model-evaluation-audit/README.md) records current behavior before further UI changes. Integrating local provenance into the public page remains future work.
+- **Keep result interpretation explicit:** the [updated interface](deployment/azure/README.md#interactive-analysis-flow) shows tiny nonzero scores as `<0.01%`, preserves a custom threshold when clearing or replacing an image, and provides an explicit default-reset action. Switching detectors keeps the image, clears the previous result and selects the new detector's own threshold. The [threshold audit](reports/model-evaluation-audit/README.md) preserves the earlier investigation. Integrating local provenance into the public page remains future work.
 - **Add context checks later:** test false alarms, correctness, latency and cost before using context findings in a detection decision. Short-video support follows the image product.
 
 ## Original Pipeline — Preserved Project History

@@ -1,0 +1,39 @@
+{
+  "url": "https://ai-shield.blacktree-fcd1fcc5.swedencentral.azurecontainerapps.io",
+  "passed": true,
+  "checks": [
+    {
+      "check": "queued_analysis",
+      "model": "community_forensics",
+      "seconds": 0.344
+    },
+    {
+      "check": "loading_and_completion",
+      "passed": true,
+      "score": 1.9048455214942805e-05
+    },
+    {
+      "check": "threshold_report_and_clear_preserves_custom_setting",
+      "passed": true
+    },
+    {
+      "check": "queued_analysis",
+      "model": "forensic_semantic",
+      "seconds": 14.015
+    },
+    {
+      "check": "switch_preserves_image_and_uses_correct_model",
+      "passed": true,
+      "score": 0.040436857471212284
+    },
+    {
+      "check": "queued_analysis",
+      "model": "community_forensics",
+      "seconds": 3.328
+    },
+    {
+      "check": "switch_back_reproducible",
+      "passed": true
+    }
+  ]
+}
