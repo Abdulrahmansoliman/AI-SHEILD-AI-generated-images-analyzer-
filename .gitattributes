@@ -3,3 +3,10 @@ src/ai_shield_cf_inference.py text eol=lf
 # Preserve document bytes and avoid text diffs for generated deliverables.
 *.pdf binary
 *.pptx binary
+
+# Frozen release sources and audit inputs are verified by SHA-256.
+# Preserve their original bytes rather than applying platform line endings.
+deployment/azure/** -text
+deployment/huggingface/** -text
+reports/model-evaluation-audit/** -text
+reports/deployment-validation/** -text
