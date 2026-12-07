@@ -200,3 +200,16 @@ __phase3_plot_extract/
 !docs/AI_Shield_Capstone_Reference_Guide.pdf
 !presentations/AI_Shield_Capstone/AI_Shield_Capstone.pdf
 !presentations/AI_Shield_Capstone/AI_Shield_Capstone_Revised.pdf
+
+# Model binaries remain in verified artifact storage, not normal Git history.
+deployment/azure/assets/**/*.joblib
+
+# Generated review pages and previous drafts remain local.
+output/cover-review/
+AI_Shield_Design_Overleaf/main.previous.tex
+AI_Shield_Design_Overleaf/cited-*.png
+AI_Shield_Design_Overleaf/final-*.png
+AI_Shield_Design_Overleaf/google-page-*.png
+AI_Shield_Design_Overleaf/preview-*.png
+AI_Shield_Design_Overleaf/revised-*.png
+reports/deployment-validation/fixtures/

@@ -1,0 +1,145 @@
+{
+  "alternative_policy": "maximize validation recall with FPR <= 0.05",
+  "alternative_threshold": 0.7482541799545288,
+  "architecture": "vit_small_patch16_384.augreg_in21k_ft_in1k",
+  "base_model": {
+    "config_sha256": "877416e73aac0fdbc1be723f5ddf674e78a2350305865ad9031564b287b60147",
+    "model_id": "OwensLab/commfor-model-384",
+    "revision": "6076002bf0d9dd37537f965ee2f06f826c333b61",
+    "weights_sha256": "b89f36275f3bf5e2b040eee36597a8f19db051bff9a473a9cf7b2466284fb387"
+  },
+  "checkpoint": {
+    "drive_file_id": "1rE9pc32i-BCijkQ0kJdqQJC9ioRi3RzZ",
+    "path": "/content/drive/MyDrive/AI_Shield_CommunityForensics/experiments/finetune_v1/checkpoints/stage2_last_blocks/best.pt",
+    "sha256": "51532d28870706a3c380a29889f634c556583bd62ed74775e5e610d5fd9d7b5f",
+    "size_bytes": 115727065,
+    "state_dict_key": "model_state"
+  },
+  "comparison": {
+    "logit_atol": 0.0001,
+    "logit_rtol": 1e-05,
+    "prob_atol": 1e-05,
+    "prob_rtol": 1e-05,
+    "require_same_default_classification": true
+  },
+  "decision_operator": ">=",
+  "default_operating_point": "validation_max_f1",
+  "default_threshold": 0.6339887976646423,
+  "detector_id": "cf_finetune_v1_max_f1",
+  "fixtures": [
+    {
+      "expected_logit": -10.868504524230955,
+      "expected_prob_fake": 1.904847158584744e-05,
+      "label": 0,
+      "path": "/content/drive/MyDrive/AI_Shield_Data/images/open_images_v7_validation/30f86cc9bf87e615.jpg",
+      "sample_id": "01100b2ecb2a25fe8c4d727b",
+      "sha256": "2ddd0da21437cbc3d2d582c08b677114ec53dd25d99bda5a973f4c963e4d77d4"
+    },
+    {
+      "expected_logit": -2.60563325881958,
+      "expected_prob_fake": 0.068776749074459,
+      "label": 0,
+      "path": "/content/drive/MyDrive/AI_Shield_Data/images/open_images_v7_validation/e220e4b6cad10f5c.jpg",
+      "sample_id": "011c1875ae86e345593e2620",
+      "sha256": "370f323e64ec305f2f199a4495d252c8baf93ca07435731ae6b8d6c418dafdde"
+    },
+    {
+      "expected_logit": -4.170894622802734,
+      "expected_prob_fake": 0.0152037199586629,
+      "label": 0,
+      "path": "/content/drive/MyDrive/AI_Shield_Data/images/open_images_v7_validation/4022308193f73760.jpg",
+      "sample_id": "019f2aacf9c177c9d4e09ce4",
+      "sha256": "09f02989520da244740645729f20b56c18099d354c4c547cda348d3377a648dd"
+    },
+    {
+      "expected_logit": 4.0391526222229,
+      "expected_prob_fake": 0.9826924800872804,
+      "label": 1,
+      "path": "/content/drive/MyDrive/AI_Shield_Data/images/qwen_image_bench/images/nano-banana-2.0/000592_69c80e1d.jpg",
+      "sample_id": "006d69afe56a47d41b84db4e",
+      "sha256": "6f6742ca544264746ba8881c79f609aba788244cd15d6f02b015086ec6636921"
+    },
+    {
+      "expected_logit": 9.418819427490234,
+      "expected_prob_fake": 0.999918818473816,
+      "label": 1,
+      "path": "/content/drive/MyDrive/AI_Shield_Data/images/qwen_image_bench/images/GLM-Image/000061_b8b2a6fa.jpg",
+      "sample_id": "00cd78cab31dc527a17b6a5f",
+      "sha256": "1b31d4652ee5ff4fed33925c59339959b0de2ef99d0d307fc5b08cd6ddd1c912"
+    },
+    {
+      "expected_logit": 3.75192928314209,
+      "expected_prob_fake": 0.9770658612251282,
+      "label": 1,
+      "path": "/content/drive/MyDrive/AI_Shield_Data/images/qwen_image_bench/images/nano-banana-2.0/000531_53799024.jpg",
+      "sample_id": "016b75d976e425620cc37473",
+      "sha256": "990820df7af5a4dff68487837fcae33ff243fa10a5c60e8f29f240ed2a9e465b"
+    }
+  ],
+  "head_outputs": 1,
+  "inference_module": {
+    "path": "/content/drive/MyDrive/AI_Shield_CommunityForensics/detector_freezes/cf_finetune_v1_max_f1/verification_runs/20261013T143008Z_5bce09a8/ai_shield_cf_inference.py",
+    "sha256": "12b03eeade84fe7027ad70cc2782fb85dd857ec2e681e764b8b936f9b3725c52"
+  },
+  "labels": {
+    "0": "real",
+    "1": "generated"
+  },
+  "preprocessing": {
+    "antialias": true,
+    "center_crop": [
+      384,
+      384
+    ],
+    "color_mode": "RGB",
+    "dtype": "float32",
+    "exif_transpose": true,
+    "frame": 0,
+    "interpolation": "bilinear",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "resize_shorter_side": 440,
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "tensor_scale": "uint8 / 255",
+    "tf32": false
+  },
+  "schema_version": 1,
+  "score": "sigmoid(logit)",
+  "source_sha256": {
+    "experiment_manifest": "2ba189a3be70e6840b6be6b530253925e87d7782c2882f0189ce8e582f20d01d",
+    "final_report": "2a541593a53c10c7819cac7e1656cae2ca9d7514fac527be575b8b569c5c93d3",
+    "validation_predictions": "2d83a531b2e91abbde13d59c4f7e091cee079b251a858a6a117eed1d5119c582",
+    "validation_split": "1d69e4c55ab1896b51421b2e9bbc3d1a919966087ca7601f8f3f3919250aaf11",
+    "validation_thresholds": "694fcfc3f09ff38f22c79c3d387342954ac81ed1868e898d18c3dd28a0fd3342"
+  },
+  "training_libraries": {
+    "Pillow": "11.3.0",
+    "safetensors": "0.8.0",
+    "scikit-learn": "1.6.1",
+    "timm": "1.0.15",
+    "torch": "2.11.0+cu130",
+    "torchvision": "0.26.0+cu130"
+  },
+  "verification": {
+    "checked": 6,
+    "device": "cuda",
+    "report_path": "/content/drive/MyDrive/AI_Shield_CommunityForensics/detector_freezes/cf_finetune_v1_max_f1/verification_runs/20261013T143008Z_5bce09a8/verification_report.json",
+    "report_sha256": "fa08111c7ba6f5c997b6983b80b9931db448750dedcd61722fe407813a73b4e1",
+    "runtime_versions": {
+      "Pillow": "11.3.0",
+      "numpy": "2.1.3",
+      "pandas": "2.2.3",
+      "timm": "1.0.15",
+      "torch": "2.11.0+cu130",
+      "torchvision": "0.26.0+cu130"
+    },
+    "status": "PASS"
+  }
+}

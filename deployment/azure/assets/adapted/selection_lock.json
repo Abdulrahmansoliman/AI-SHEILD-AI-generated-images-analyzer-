@@ -1,0 +1,21 @@
+{
+  "files": {
+    "effnet_adapted.pt": "8739e7c9583945fd1bd8e72886d7485d419e93e22e54f858b82e84021b53997e",
+    "semantic_adapted.pt": "03e04fbaca723c489aee664c62f93063511cd17503a295df3988539f4b3dd19e",
+    "input_hashes.json": "8359c32c7cec98b5ec4309eecb64dfb457d00447047af18d25112cf05e4acf85",
+    "training_roles.csv": "fafc659b3fea985265a0f636b3b69077997e3c0277028c0059148e01cef13505",
+    "auxiliary_cache_hashes.json": "8878a8f345f8f4e5025f0b846dec5f4ca7eceaba57c1aa882e2b8b8dab27cac1",
+    "auxiliary_train.csv": "df7959ccf6abb1079de914b056db5c713cc1e7c5c474e10f5056443aa390d940",
+    "auxiliary_validation.csv": "79b387ce07f11a89ff05b8e96259a82a35f57d1277b3feb9a4e4b3ec90e18fb2",
+    "auxiliary_test.csv": "0d2741394a352f777a04baa20ecda314067b8641efdf2716561a65106c7ac83c",
+    "auxiliary_unseen_generator.csv": "50d4cc582cd59488ea9e4f541e4a259d88951e297ac6667774b5c6f0ad573871",
+    "frozen_full_calibrator.joblib": "121632e37344af602385bf157debc46525343080b39e8df3b11057b8975641fc",
+    "frozen_full_fusion.joblib": "7c72b922320ac45543ce5e8f03d58e55b385cd18338243fff53f46e737eeef62",
+    "frozen_full_selection.json": "c8fcfaf473c55f5a1f8b947cd5dd5624aa50748a9e1f2cce71219a5a9a152872",
+    "adapted_full_calibrator.joblib": "09cbc8a8dbd6dd31c496365592401dd73ceae50dcc8b229e1dd88c1e1a16b121",
+    "adapted_full_fusion.joblib": "3fb3227d3403b795b7f38c4a7fccc63289b924f380beb4858514cbb6f01d213f",
+    "adapted_full_selection.json": "d061b6cc305cb8b41fab5725f519e977464ca172ccbd602fe0b96acb752dbc77"
+  },
+  "validation_selected_candidate": "adapted_full",
+  "rule": "Highest validation F1, then validation AUROC; never select using test results."
+}

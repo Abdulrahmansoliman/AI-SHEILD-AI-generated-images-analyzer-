@@ -1,0 +1,63 @@
+AI Shield two-model deployment
+
+Source: existing Azure/Hugging Face frontend plus verified capstone checkpoints.
+Community Forensics default threshold: 0.6339887976646423.
+Adapted forensic + semantic threshold: 0.36611184909624206.
+Training run: 20261026T132144Z_58c9dad3.
+
+The original research inference modules are copied into src. The deployment
+adapter restores the entire adapted semantic state, including the tuned backbone,
+and the tuned EfficientNet state. It restores the refitted calibrator and 17-feature
+fusion model. VAE and OpenForensics remain the original frozen components.
+The semantic branch preserves the evaluation batch size of 16. The VAE uses the
+original image-hash seed. Uploads are passed through without re-encoding.
+
+All inference weights are included in the container; model startup needs no Drive
+or Hugging Face download. verify_assets.py checks them against the training locks.
+CF also checks its exact torch/torchvision/timm/Pillow runtime versions.
+NumPy 1.26.4 accommodates the legacy TensorFlow 2.15 face model; cross-runtime
+prediction validation is recorded separately in reports/deployment-validation.
+
+Only one model worker is loaded at a time. Switching detectors terminates the old
+worker before starting the selected one. Requests share a bounded queue and a
+single inference slot. Timeouts terminate the worker; another request may retry.
+The existing 20 MB file limit is retained. No new custom pixel limit is added.
+
+Build: docker build --platform linux/amd64 -t ai-shield:two-models-v2 .
+Run: docker run --cpus 2 --memory 4g -p 127.0.0.1:7861:7860 ai-shield:two-models-v2
+Public API /predict inputs: image, decision_threshold, model_id.
+Model IDs: community_forensics, forensic_semantic.
+
+Azure uses the existing Express environment, 2 CPU / 4 GiB, min 0 / max 1.
+It can scale to zero while idle, so the first request can take longer. These settings
+do not make an always-running service free. Existing student spending limit remains.
+
+The legacy v1 image is retained for rollback:
+aishield682eef22.azurecr.io/ai-shield@sha256:6ed07277329293f42d672567cafbeb36672969a9fb1aa0c72d82188b56a02fff
+
+Two-model release image (immutable):
+aishield682eef22.azurecr.io/ai-shield@sha256:7239dae9df42a5063ab5cb79e9192bbaca6b8709f9e101e4ff1449ae8177943a
+Public website:
+https://ai-shield.blacktree-fcd1fcc5.swedencentral.azurecontainerapps.io
+
+Numerical validation:
+All 13 reference classifications matched. CF matched its GPU freeze within
+0.000000857 probability units. The adapted model's largest CPU/GPU score difference
+was 0.0017342 (0.17342 percentage points); two fixtures exceeded the original
+strict 0.001 score tolerance. This strict comparison is retained as a failed
+check in http-parity.json, rather than relabeled as passing.
+
+A local, network-disabled diagnostic replayed all 1494 saved feature vectors
+through the shipped fusion model with a maximum error of 2.67e-15. It identified
+the remaining score difference as the semantic ViT patch convolution's training
+GPU TF32 arithmetic versus CPU FP32. Diagnostic-only TF32 simulation reduced the
+two discrepant score errors to 1.80e-6 and 1.12e-5. Serving keeps ordinary CPU FP32.
+The final release is checked against the captured CPU baseline (tolerance 1e-5).
+Six fixtures per detector establish regression checks, not a new accuracy study.
+Near-threshold decisions can differ across numerical platforms.
+
+The browser validation covers upload byte preservation, both model choices,
+switching back, threshold defaults, stale-result clearing, JSON report identity,
+clear-image behavior, dark styling under a light browser preference, and mobile
+width. Validation records are in reports/deployment-validation. The temporary Azure
+test application is removed after the public release checks pass.

@@ -1,0 +1,38 @@
+[
+  {
+    "sample_id": "001228bdbbd5cf085db3a6f8",
+    "batch_score": 0.1016627425518322,
+    "standalone_score": 0.10166274255183223,
+    "absolute_error": 2.7755575615628914e-17
+  },
+  {
+    "sample_id": "001480bae07df0e7e00a6311",
+    "batch_score": 0.1893722973063186,
+    "standalone_score": 0.1893722973063187,
+    "absolute_error": 8.326672684688674e-17
+  },
+  {
+    "sample_id": "004050b3bf06c283c4d60e9d",
+    "batch_score": 0.454830990146571,
+    "standalone_score": 0.45483099014657113,
+    "absolute_error": 1.1102230246251565e-16
+  },
+  {
+    "sample_id": "00742fd67929eb7ab9601107",
+    "batch_score": 0.0659847080112191,
+    "standalone_score": 0.06598470801121914,
+    "absolute_error": 4.163336342344337e-17
+  },
+  {
+    "sample_id": "007d5f9be2afa8f71a1239b1",
+    "batch_score": 0.8487200966924004,
+    "standalone_score": 0.8487200966924004,
+    "absolute_error": 0.0
+  },
+  {
+    "sample_id": "00a10b70fb14be5d046ab2d1",
+    "batch_score": 0.9380743666432286,
+    "standalone_score": 0.9380743666432286,
+    "absolute_error": 0.0
+  }
+]

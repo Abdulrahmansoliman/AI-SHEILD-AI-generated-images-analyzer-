@@ -1,0 +1,46 @@
+{
+  "effnet": {
+    "path": "/content/drive/MyDrive/AI_Shield_Phase1/effnet_b0_tinygenimage_full_balanced_v1/effnet_b0_tinygenimage_full_balanced_v1_best.pt",
+    "sha256": "11d2cbeef9d04be9d736ff8cf1bce385ac22c7dd320e3bf07e4d6dcd91006e20"
+  },
+  "semantic": {
+    "path": "/content/drive/MyDrive/AI_Shield_Phase2_Semantic/semantic_vit_transformer_attention_v1/checkpoints/semantic_vit_transformer_attention_best.pt",
+    "sha256": "f4f12197afd1cc27aaa2c987a66ca9d11e39d907057e32285a9b660fce05db69"
+  },
+  "vae": {
+    "path": "/content/drive/MyDrive/AI_Shield_Phase1/vae_real_only_tinygenimage_v1/vae_real_only_tinygenimage_v1_best.pt",
+    "sha256": "8b256b95b5fbc5a8ab65ae8c827e6721b6c1e0a0373b971a7b137c80d0e7ec00"
+  },
+  "vae_reference_errors": {
+    "path": "/content/drive/MyDrive/AI_Shield_Phase1/vae_real_only_tinygenimage_v1/vae_reconstruction_errors.npz",
+    "sha256": "c7df25c09610d03b2ca2b6e097d71e4a4aef7725b194fb22df0a6f01f6319886"
+  },
+  "platt_calibrator": {
+    "path": "/content/drive/MyDrive/AI_Shield_Phase1/effnet_b0_tinygenimage_full_balanced_v1/platt_calibrator.pkl",
+    "sha256": "db34374c1efabf99c0a61ef9cbba651819e141441b1ba1b392bf0ed153a86fbd"
+  },
+  "openforensics_h5": {
+    "path": "/content/drive/MyDrive/AI_Shield_Phase1/openforensics_effnetv2b0/dffnetv2B0.h5",
+    "sha256": "2c10bfc806bd9760e5d33d7c1456a73c92115d03f9654e47de9fb089138227e3"
+  },
+  "openforensics_json": {
+    "path": "/content/drive/MyDrive/AI_Shield_Phase1/openforensics_effnetv2b0/dffnetv2B0.json",
+    "sha256": "e71d49b57de320796283169abdf39eea21fe548282e5f17f2717aade3ed78e88"
+  },
+  "full_glm": {
+    "path": "/content/drive/MyDrive/AI_Shield_Phase3_Fusion/forensic_semantic_glm_v1/checkpoints/phase3_full_forensic_semantic_glm_v1.pkl",
+    "sha256": "df8f33a6806215d7bc048c77d991f1ec1d2eec0fe54e2c6ef61b420d4e4f7892"
+  },
+  "phase3_metrics": {
+    "path": "/content/drive/MyDrive/AI_Shield_Phase3_Fusion/forensic_semantic_glm_v1/results/phase3_fusion_metrics_v1.json",
+    "sha256": "ffd2beb1264b439203f8a43bf65a6043103a3732a738ece56b2d8a12452ba714"
+  },
+  "audit_test": {
+    "path": "/content/drive/MyDrive/AI_Shield_Baseline_Evaluation/saved_pipeline_v1/results/aishield_test_predictions.csv",
+    "sha256": "2e2e95e04f08f6289f009e99f0dc621710f7483cbd449763a3407eaedbea9421"
+  },
+  "audit_unseen_generator": {
+    "path": "/content/drive/MyDrive/AI_Shield_Baseline_Evaluation/saved_pipeline_v1/results/aishield_unseen_generator_predictions.csv",
+    "sha256": "fde1df32505363637bed4be2edc4bcd6a71d16986bc9810b21d36f102e0cdac6"
+  }
+}

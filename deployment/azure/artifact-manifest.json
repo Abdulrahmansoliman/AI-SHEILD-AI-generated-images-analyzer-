@@ -1,0 +1,130 @@
+{
+  "files": [
+    {
+      "path": "assets/adapted/adapted_full_calibrator.joblib",
+      "size_bytes": 1151,
+      "sha256": "09cbc8a8dbd6dd31c496365592401dd73ceae50dcc8b229e1dd88c1e1a16b121",
+      "included_in_git": false
+    },
+    {
+      "path": "assets/adapted/adapted_full_fusion.joblib",
+      "size_bytes": 2929,
+      "sha256": "3fb3227d3403b795b7f38c4a7fccc63289b924f380beb4858514cbb6f01d213f",
+      "included_in_git": false
+    },
+    {
+      "path": "assets/adapted/adapted_full_selection.json",
+      "size_bytes": 1202,
+      "sha256": "d061b6cc305cb8b41fab5725f519e977464ca172ccbd602fe0b96acb752dbc77",
+      "included_in_git": true
+    },
+    {
+      "path": "assets/adapted/effnet_adapted.pt",
+      "size_bytes": 16336753,
+      "sha256": "8739e7c9583945fd1bd8e72886d7485d419e93e22e54f858b82e84021b53997e",
+      "included_in_git": false
+    },
+    {
+      "path": "assets/adapted/experiment_plan.json",
+      "size_bytes": 2520,
+      "sha256": "e72340b2dbe006f752145839c69d3b3733812183a1f927b4f50a2c94c41c29a6",
+      "included_in_git": true
+    },
+    {
+      "path": "assets/adapted/final_report.json",
+      "size_bytes": 23247,
+      "sha256": "985e4978630a1fae008ab0c9cee2eea65185e7be701e18eeaac4af94397b90f1",
+      "included_in_git": true
+    },
+    {
+      "path": "assets/adapted/input_hashes.json",
+      "size_bytes": 2547,
+      "sha256": "8359c32c7cec98b5ec4309eecb64dfb457d00447047af18d25112cf05e4acf85",
+      "included_in_git": true
+    },
+    {
+      "path": "assets/adapted/selection_lock.json",
+      "size_bytes": 1655,
+      "sha256": "488c10588869852f4bda4f97c365c8380037c9c589233baae69a7e6361a17ed0",
+      "included_in_git": true
+    },
+    {
+      "path": "assets/adapted/semantic_adapted.pt",
+      "size_bytes": 349076721,
+      "sha256": "03e04fbaca723c489aee664c62f93063511cd17503a295df3988539f4b3dd19e",
+      "included_in_git": false
+    },
+    {
+      "path": "assets/adapted/standalone_inference_parity.json",
+      "size_bytes": 1057,
+      "sha256": "e369a3e70135b04a33a19ff21f2f764300952f5e680311dd57ab4226b84f7631",
+      "included_in_git": true
+    },
+    {
+      "path": "assets/backbone/config.json",
+      "size_bytes": 502,
+      "sha256": "d477a481f825c170a1bb8cd5e4f5788319466ecf4ede0eb24e9cd923a9aa8fea",
+      "included_in_git": true
+    },
+    {
+      "path": "assets/backbone/preprocessor_config.json",
+      "size_bytes": 160,
+      "sha256": "90d1ae427c27d2b9dcb01f6a62ba96aa67aac2de1697c59cd212055b5035c4a2",
+      "included_in_git": true
+    },
+    {
+      "path": "assets/cf/best.pt",
+      "size_bytes": 115727065,
+      "sha256": "51532d28870706a3c380a29889f634c556583bd62ed74775e5e610d5fd9d7b5f",
+      "included_in_git": false
+    },
+    {
+      "path": "assets/cf/detector_config.json",
+      "size_bytes": 5494,
+      "sha256": "25f5b42421acc4c861122c9ed25e2899073e8caccaaf7591541cf6725a299c38",
+      "included_in_git": true
+    },
+    {
+      "path": "assets/cf/verification_report.json",
+      "size_bytes": 5357,
+      "sha256": "fa08111c7ba6f5c997b6983b80b9931db448750dedcd61722fe407813a73b4e1",
+      "included_in_git": true
+    },
+    {
+      "path": "assets/openforensics/dffnetv2B0.h5",
+      "size_bytes": 23989992,
+      "sha256": "2c10bfc806bd9760e5d33d7c1456a73c92115d03f9654e47de9fb089138227e3",
+      "included_in_git": false
+    },
+    {
+      "path": "assets/openforensics/dffnetv2B0.json",
+      "size_bytes": 128866,
+      "sha256": "e71d49b57de320796283169abdf39eea21fe548282e5f17f2717aade3ed78e88",
+      "included_in_git": true
+    },
+    {
+      "path": "assets/vae/vae_real_only_tinygenimage_v1_best.pt",
+      "size_bytes": 92289157,
+      "sha256": "8b256b95b5fbc5a8ab65ae8c827e6721b6c1e0a0373b971a7b137c80d0e7ec00",
+      "included_in_git": false
+    },
+    {
+      "path": "assets/vae/vae_real_only_tinygenimage_v1_config.json",
+      "size_bytes": 1127,
+      "sha256": "c50513745fe27f081de69bf076be63ecaa8547d1200ea6110454c91909fc4fa9",
+      "included_in_git": true
+    },
+    {
+      "path": "assets/vae/vae_real_only_tinygenimage_v1_history.json",
+      "size_bytes": 2401,
+      "sha256": "c1eb5d977170fafe39739d30c874ebaccd3ff9f499ef8b6a0c7bdf684cfa2265",
+      "included_in_git": true
+    },
+    {
+      "path": "assets/vae/vae_reconstruction_errors.npz",
+      "size_bytes": 84998,
+      "sha256": "c7df25c09610d03b2ca2b6e097d71e4a4aef7725b194fb22df0a6f01f6319886",
+      "included_in_git": false
+    }
+  ]
+}

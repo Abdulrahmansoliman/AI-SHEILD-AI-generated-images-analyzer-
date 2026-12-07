@@ -1,0 +1,56 @@
+{
+  "application": "AI Shield",
+  "verified_at": "2026-12-07",
+  "url": "https://ai-shield.blacktree-fcd1fcc5.swedencentral.azurecontainerapps.io",
+  "resource_group": "ai-shield-rg",
+  "container_app": "ai-shield",
+  "region": "swedencentral",
+  "image": "aishield682eef22.azurecr.io/ai-shield@sha256:7239dae9df42a5063ab5cb79e9192bbaca6b8709f9e101e4ff1449ae8177943a",
+  "rollback_image": "aishield682eef22.azurecr.io/ai-shield@sha256:6ed07277329293f42d672567cafbeb36672969a9fb1aa0c72d82188b56a02fff",
+  "models": [
+    {
+      "id": "community_forensics",
+      "name": "Community Forensics · fine-tuned",
+      "default": true,
+      "threshold": 0.6339887976646423
+    },
+    {
+      "id": "forensic_semantic",
+      "name": "AI Shield · forensic + semantic",
+      "default": false,
+      "threshold": 0.36611184909624206
+    }
+  ],
+  "resources": {
+    "cpu": 2,
+    "memory": "4Gi",
+    "min_replicas": 0,
+    "max_replicas": 1
+  },
+  "health": [
+    {
+      "containers": [
+        {
+          "name": "ai-shield",
+          "ready": true,
+          "restartCount": 0,
+          "runningState": "Running"
+        }
+      ],
+      "name": "ai-shield--latest-285d75a4-3bd1-4872-b73a-a2e306431be9"
+    }
+  ],
+  "validation": {
+    "asset_hashes_verified": true,
+    "public_cpu_prediction_checks": 13,
+    "public_cpu_prediction_checks_passed": true,
+    "max_cpu_reference_difference": 1.1102230246251565e-16,
+    "staging_full_browser_flow_passed": true,
+    "public_selector_rendered": true,
+    "dark_theme_and_mobile_layout_passed": true,
+    "downloaded_reports_and_original_upload_hashes_verified": true,
+    "gpu_numerics_note": "All reference classifications matched. Adapted CPU/GPU probabilities differed by up to 0.0017342 due to semantic ViT TF32 versus FP32 arithmetic. Production uses ordinary CPU FP32. See numerical-validation.json and DEPLOYMENT.txt.",
+    "records_directory": "../../reports/deployment-validation"
+  },
+  "temporary_test_app_cleanup": "ai-shield-model-check deleted; only production ai-shield remains in the resource group"
+}

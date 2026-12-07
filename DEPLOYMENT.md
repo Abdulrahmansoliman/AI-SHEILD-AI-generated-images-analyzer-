@@ -1,5 +1,14 @@
 # Deployment Guide
 
+**Current public app: [AI Shield on Azure](https://ai-shield.blacktree-fcd1fcc5.swedencentral.azurecontainerapps.io).**
+
+For the deployed two-model Gradio application, use
+[deployment/azure/README.md](deployment/azure/README.md). For the redesigned legacy
+Hugging Face Space, use [deployment/huggingface/README.md](deployment/huggingface/README.md).
+
+The instructions below preserve the original Streamlit deployment workflow and
+its older model bundle; they do not launch the current two-model Azure application.
+
 ## Local Run
 
 1. Put `ai_shield_deployment_bundle.zip` in the repository root.

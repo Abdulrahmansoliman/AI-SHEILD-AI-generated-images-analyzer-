@@ -6,19 +6,26 @@
 
 AI Shield is my Computational Sciences capstone: a practical image-checking product combining machine-learning detection with available metadata and signed provenance. The goal is useful accuracy with manageable additional training and running costs. Reusing pretrained models and combining complementary signals may help, but reduced training needs or generalization to every generator have not been demonstrated.
 
-## Current Status — October 2026
+**[Open AI Shield — live app](https://ai-shield.blacktree-fcd1fcc5.swedencentral.azurecontainerapps.io)**
+
+Choose between the fine-tuned **Community Forensics** detector and **AI Shield's
+adapted forensic + semantic** pipeline. Upload an image, inspect the score and
+threshold, and download the report. The first request after inactivity or a model
+switch may take longer while the model loads.
+
+## Current Status — December 2026
 
 | Component | Status |
 |---|---|
 | Fine-tuned Community Forensics (CF) | Selected primary detector; checkpoint, preprocessing and validation threshold frozen and verified |
-| Original forensic + semantic pipeline | Fine-tuned and evaluated; retained as a second detector for planned integration |
-| EXIF / C2PA evidence | Implemented locally using ExifTool and the C2PA SDK; requires no training |
+| Original forensic + semantic pipeline | Fine-tuned, evaluated and available as the second detector on Azure |
+| EXIF / C2PA evidence | Implemented in the separate local backend; not yet integrated into the live Azure page |
 | FastAPI backend | Runs CF and provenance on the same upload; metadata does not change the detector score |
 | Public Hugging Face demo | **Legacy fusion model**, not the current CF/provenance backend |
-| New website and public deployment | Pending; hosting remains unresolved |
+| Azure website | **Live:** dark Gradio frontend, two-model selector, model-specific thresholds and downloadable reports |
 | Context checking / short video | Future work |
 
-**Start here:** [Backend setup and API](docs/BACKEND.md) · [Provenance module](docs/PROVENANCE.md) · [Product design](https://docs.google.com/document/d/1vCUV068RRmIJ_LnPKz_iY6x_YcW1lcw_Dgsa3YBGGRg/edit).
+**Start here:** [Live app](https://ai-shield.blacktree-fcd1fcc5.swedencentral.azurecontainerapps.io) · [Azure deployment](deployment/azure/README.md) · [Evaluation audit](reports/model-evaluation-audit/README.md) · [Backend setup and API](docs/BACKEND.md) · [Provenance module](docs/PROVENANCE.md) · [Product design](https://docs.google.com/document/d/1vCUV068RRmIJ_LnPKz_iY6x_YcW1lcw_Dgsa3YBGGRg/edit).
 
 ### Latest Model Comparison
 
@@ -32,7 +39,7 @@ Both adaptations used Dataset v1: real photographs from [Open Images V7](https:/
 
 Source: [saved comparison report](https://drive.google.com/file/d/1DQ0WQXJqa-irn8wZ0pbbtfVkcJqs4LMP/view). The held-out generated images are from GPT-Image-2, excluded from this project's adaptation training, but not necessarily from upstream pretraining. These are different evaluation sets from the original Phase 3 results preserved below.
 
-**Decision:** CF remains primary. Adapting the original pipeline improved its main-test accuracy by 24.06 percentage points, but it still trails CF. Three diagnostic notebooks found no clear overall improvement from simpler fusion variants. The plan is to expose both detectors separately and explain disagreements; averaging their scores is not yet justified.
+**Decision:** CF remains primary. Adapting the original pipeline improved its main-test accuracy by 24.06 percentage points, but it still trails CF. Three diagnostic notebooks found no clear overall improvement from simpler fusion variants. Both detectors are now exposed separately on Azure. They retain their own preprocessing and validation-selected thresholds; their scores are not averaged. The [December audit](reports/model-evaluation-audit/README.md) reproduced the saved comparisons and checked live threshold behavior.
 
 ### What Changed Since the Original Pipeline
 
@@ -46,16 +53,20 @@ Source: [saved comparison report](https://drive.google.com/file/d/1DQ0WQXJqa-irn
 
 ```mermaid
 flowchart TD
-    UI[Browser upload/results — planned] --> API[FastAPI — working locally]
-    API --> CF[Fine-tuned CF — primary]
-    API --> PROV[ExifTool + C2PA — implemented]
-    API -. planned integration .-> OWN[Adapted forensic + semantic pipeline]
-    API -. future .-> CTX[Context checks with sources]
-    CF --> REPORT[Report: separate scores and supporting evidence]
-    PROV --> REPORT
-    OWN -.-> REPORT
-    CTX -.-> REPORT
+    UI[Live Gradio upload and results on Azure] --> WORKER[Selected model worker]
+    WORKER --> CF[Fine-tuned Community Forensics]
+    WORKER --> OWN[Adapted forensic + semantic pipeline]
+    CF --> REPORT[Score, threshold and downloadable report]
+    OWN --> REPORT
+    LOCAL[Separate local FastAPI backend] --> PROV[ExifTool + C2PA]
+    LOCAL --> CF
+    PROV -. future website integration .-> REPORT
+    CTX[Context checks with sources] -. future work .-> REPORT
 ```
+
+Only one model worker is loaded at a time. Azure currently allows idle scale-to-zero;
+this is not an always-warm service. See the [release record](deployment/azure/azure-deployment.json)
+for resource settings and immutable deployment/rollback image digests.
 
 Training remains in Colab; inference loads saved checkpoints on the server. The existing semantic attention model learns visual relationships, **not historical facts or caption truth**. A future context layer may investigate contradictions with sources, but it has not been implemented or shown to improve accuracy. A low detector score or valid provenance does not certify that a depicted event is real.
 
@@ -63,8 +74,8 @@ Training remains in Colab; inference loads saved checkpoints on the server. The 
 
 - **Check source/format shortcuts:** in the held-out set, real images are JPEG and generated images are PNG. Re-encode both classes consistently, test compression/resizing, and evaluate fresh real-image sources before making broad generalization claims.
 - **Measure deployment efficiency:** recorded warm A100 medians were about 23 ms/image for CF and 183 ms/image for the adapted pipeline. These include decoding/preprocessing but exclude model loading, API and provenance. The adapted semantic path repeats inputs for consistency; host-level latency, memory and cost still need measurement.
-- **Integrate the second detector:** verify standalone and API outputs before exposing it beside CF.
-- **Build the upload/results website:** React is the starting candidate; Next.js is optional. Oracle provisioning and Azure verification previously blocked hosting attempts, so no new public deployment is claimed.
+- **Preserve deployment verification:** both detectors are live. Thirteen CPU-reference prediction checks passed; the [saved release records](reports/deployment-validation/README.md) also retain two adapted-model failures against the stricter GPU-score tolerance (maximum difference 0.0017342). These fixture checks do not replace a fresh accuracy evaluation.
+- **Improve result interpretation:** very small nonzero scores currently round to `0.0%`; Clear and model switching restore the selected model default. The [threshold audit](reports/model-evaluation-audit/README.md) records current behavior before further UI changes. Integrating local provenance into the public page remains future work.
 - **Add context checks later:** test false alarms, correctness, latency and cost before using context findings in a detection decision. Short-video support follows the image product.
 
 ## Original Pipeline — Preserved Project History
@@ -89,7 +100,8 @@ This diagram describes the original pipeline. The forensic layer supplies pixel-
 
 | Resource | Link |
 |---|---|
-| Legacy deployed app — old fusion detector | <https://huggingface.co/spaces/AbdelrahmanSoliman/AI_sheild> |
+| **Live Azure app — both fine-tuned detectors** | <https://ai-shield.blacktree-fcd1fcc5.swedencentral.azurecontainerapps.io> |
+| Legacy Hugging Face app — old fusion detector | <https://huggingface.co/spaces/AbdelrahmanSoliman/AI_sheild> |
 | GitHub repository | <https://github.com/Abdulrahmansoliman/AI-SHEILD-MINI-CAPSTONE> |
 | Notion — project progress | <https://app.notion.com/p/3d4b28a9701681b08a4ecf17f2c617d5> |
 | Product design — Google Docs | <https://docs.google.com/document/d/1vCUV068RRmIJ_LnPKz_iY6x_YcW1lcw_Dgsa3YBGGRg/edit> |
@@ -195,7 +207,11 @@ Current additions to the original layout below:
 
 | Path | Purpose |
 |---|---|
-| `backend/` | FastAPI upload, detector and report pipeline |
+| `deployment/azure/` | Current two-model app, Dockerfile, asset identities and deployment record |
+| `deployment/huggingface/` | Redesigned legacy Space frontend and runtime supervision |
+| `reports/model-evaluation-audit/` | Reproducible saved-score comparison and threshold investigation |
+| `reports/deployment-validation/` | CPU/GPU parity records and public release checks |
+| `backend/` | Separate local FastAPI upload, detector and provenance pipeline |
 | `src/ai_shield_cf_inference.py` | Frozen CF inference implementation |
 | `src/ai_shield_provenance.py` | EXIF extraction and C2PA verification |
 | `src/ai_shield_full_adaptation.py` | Original full-pipeline adaptation helpers |

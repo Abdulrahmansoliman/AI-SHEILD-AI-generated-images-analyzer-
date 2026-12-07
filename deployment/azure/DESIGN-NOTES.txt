@@ -1,0 +1,10 @@
+Preserve the deployed AI Shield dark visual system.
+Palette: background #080c13, panels #111823, controls #192231, text #ecf2fc,
+secondary text #b5c3d6, focus/accent #8bbaff.
+Typography: existing DM Sans and display typography; no new font dependency.
+Layout: two labeled radio options above image upload, stacked on small screens.
+Selection explains each detector, resets its validation threshold and removes stale
+results. Result and downloaded report identify the exact chosen detector.
+Keep inline progress in the report panel. Lock model selection during inference.
+Critique: a compact selector matches the existing research tool and avoids a page
+redesign. Existing neutral dark surfaces provide contrast without decorative noise.

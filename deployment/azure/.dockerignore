@@ -1,0 +1,17 @@
+**
+!Dockerfile
+!requirements.txt
+!app.py
+!ui.py
+!styles.css
+!model_catalog.py
+!inference_runtime.py
+!inference_worker.py
+!two_model_inference.py
+!verify_assets.py
+!src/
+!src/*.py
+!backend/
+!backend/*.py
+!assets/
+!assets/**
