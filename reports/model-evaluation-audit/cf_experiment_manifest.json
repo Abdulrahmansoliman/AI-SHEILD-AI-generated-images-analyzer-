@@ -1,0 +1,50 @@
+{
+  "config": {
+    "BACKBONE_LR": 1e-05,
+    "DATASET_VERSION": "v1",
+    "DATA_ROOT": "/content/drive/MyDrive/AI_Shield_Data",
+    "EVAL_BATCH_SIZE": 32,
+    "EXPERIMENT_ROOT": "/content/drive/MyDrive/AI_Shield_CommunityForensics",
+    "HEAD_EPOCHS": 3,
+    "HEAD_LR": 0.0003,
+    "MAX_GRAD_NORM": 1.0,
+    "MODEL_ID": "OwensLab/commfor-model-384",
+    "MODEL_REVISION": "6076002bf0d9dd37537f965ee2f06f826c333b61",
+    "NUM_WORKERS": 2,
+    "PARTIAL_BLOCKS": 2,
+    "PARTIAL_EPOCHS": 3,
+    "PARTIAL_HEAD_LR": 0.0001,
+    "RESUME": true,
+    "RUN_ID": "finetune_v1",
+    "RUN_PARTIAL_STAGE": true,
+    "SEED": 191,
+    "TARGET_FPR": 0.05,
+    "TRAIN_BATCH_SIZE": 16,
+    "WEIGHT_DECAY": 0.01
+  },
+  "libraries": {
+    "Pillow": "11.3.0",
+    "safetensors": "0.8.0",
+    "scikit-learn": "1.6.1",
+    "timm": "1.0.15",
+    "torch": "2.11.0+cu130",
+    "torchvision": "0.26.0+cu130"
+  },
+  "preprocessing": {
+    "eval": "exif_transpose_rgb_resize440_bilinear_centercrop384_imagenet",
+    "train": "exif_transpose_rgb_resize440_bilinear_randomcrop384_hflip_imagenet"
+  },
+  "pretrained_model": {
+    "config_sha256": "877416e73aac0fdbc1be723f5ddf674e78a2350305865ad9031564b287b60147",
+    "model_id": "OwensLab/commfor-model-384",
+    "revision": "6076002bf0d9dd37537f965ee2f06f826c333b61",
+    "weights_sha256": "b89f36275f3bf5e2b040eee36597a8f19db051bff9a473a9cf7b2466284fb387"
+  },
+  "schema_version": 1,
+  "split_csv_sha256": {
+    "test": "fa53c8831a4d4657d1ea34558b284d13dc65935686255761f89638c6802af063",
+    "train": "29e893703856c3e1c5e71a0a5f04619ef01bb0e7cc8829a01e39ce605fc9f2a2",
+    "unseen_generator": "3fc0d4ea61bab0340b9512e732042bddb3f066768aadb9c1dbc574c05fb8d392",
+    "validation": "1d69e4c55ab1896b51421b2e9bbc3d1a919966087ca7601f8f3f3919250aaf11"
+  }
+}

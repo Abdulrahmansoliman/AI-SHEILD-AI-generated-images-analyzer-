@@ -1,0 +1,9 @@
+{
+  "/content/drive/MyDrive/AI_Shield_CommunityForensics/experiments/finetune_v1/results/validation_thresholds.json": "694fcfc3f09ff38f22c79c3d387342954ac81ed1868e898d18c3dd28a0fd3342",
+  "/content/drive/MyDrive/AI_Shield_CommunityForensics/experiments/finetune_v1/predictions/pretrained_test.csv": "e2018db6ae8f951f49ffd3e121a58d23512cbcd72f40623844d818398e9a6eea",
+  "/content/drive/MyDrive/AI_Shield_CommunityForensics/experiments/finetune_v1/predictions/finetuned_test.csv": "3bd50e1888090d31ac5d3b312a00739243250a44e9c3a7184a138d1e362aa60a",
+  "/content/drive/MyDrive/AI_Shield_Baseline_Evaluation/saved_pipeline_v1/results/aishield_test_predictions.csv": "2e2e95e04f08f6289f009e99f0dc621710f7483cbd449763a3407eaedbea9421",
+  "/content/drive/MyDrive/AI_Shield_CommunityForensics/experiments/finetune_v1/predictions/pretrained_unseen_generator.csv": "3e4cef01284aa9a77aee96e6cdce241f6dbee6daf3c468e50644f40fe9aa3246",
+  "/content/drive/MyDrive/AI_Shield_CommunityForensics/experiments/finetune_v1/predictions/finetuned_unseen_generator.csv": "bb4f97909e0bdfd9969efaacef79f7d679f75a243b9ee6dfcb312f602def5e1b",
+  "/content/drive/MyDrive/AI_Shield_Baseline_Evaluation/saved_pipeline_v1/results/aishield_unseen_generator_predictions.csv": "fde1df32505363637bed4be2edc4bcd6a71d16986bc9810b21d36f102e0cdac6"
+}

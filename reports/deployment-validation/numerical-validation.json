@@ -1,0 +1,20 @@
+{
+  "checkpoint_hashes_verified": true,
+  "cf_gpu_reference_max_score_error": 8.568167685768513e-07,
+  "adapted_gpu_reference_max_score_error": 0.0017341923344639243,
+  "all_13_reference_classifications_equal": true,
+  "strict_gpu_score_tolerance_0_001_passed": false,
+  "investigation": {
+    "fusion_replay_images": 1494,
+    "fusion_replay_max_error": 2.6645352591003757e-15,
+    "cause": "Semantic ViT patch convolution used TF32 on the training GPU; deployed CPU uses FP32.",
+    "diagnostic_only_simulated_tf32_score_errors": [
+      1.7969855869437446e-06,
+      1.1188696413588772e-05
+    ],
+    "production_arithmetic_changed": false
+  },
+  "accepted_for_cpu_deployment": true,
+  "limits": "Six image fixtures per detector; not a new accuracy benchmark. GPU-reported metrics are historical; near-threshold images may differ across numerical platforms.",
+  "next_check": "Verify final deployment against captured CPU reference predictions."
+}

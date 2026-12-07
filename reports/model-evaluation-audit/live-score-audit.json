@@ -1,0 +1,47 @@
+{
+  "url": "https://ai-shield.blacktree-fcd1fcc5.swedencentral.azurecontainerapps.io",
+  "checks": [
+    {
+      "image": "30f86cc9bf87e615.jpg",
+      "model": "community_forensics",
+      "threshold": 0.6339887976646423,
+      "score": 1.9048455214942805e-05,
+      "display_zero": true,
+      "decision": "Below AI threshold",
+      "detector_id": "cf_finetune_v1_max_f1",
+      "seconds": 1.0780000000013388
+    },
+    {
+      "image": "30f86cc9bf87e615.jpg",
+      "model": "community_forensics",
+      "threshold": 0.36611184909624206,
+      "score": 1.9048455214942805e-05,
+      "display_zero": true,
+      "decision": "Below AI threshold",
+      "detector_id": "cf_finetune_v1_max_f1",
+      "seconds": 0.75
+    },
+    {
+      "image": "000592_69c80e1d.jpg",
+      "model": "community_forensics",
+      "threshold": 0.6339887976646423,
+      "score": 0.9826921224594116,
+      "display_zero": false,
+      "decision": "Likely AI-generated",
+      "detector_id": "cf_finetune_v1_max_f1",
+      "seconds": 0.7350000000005821
+    },
+    {
+      "image": "4acbf9e942907ccc.jpg",
+      "model": "forensic_semantic",
+      "threshold": 0.36611184909624206,
+      "score": 0.10156965440625214,
+      "display_zero": false,
+      "decision": "Below AI threshold",
+      "detector_id": "adapted_full_20261026T132144Z_58c9dad3",
+      "seconds": 16.68699999999808
+    }
+  ],
+  "threshold_changes_raw_score": false,
+  "passed": true
+}

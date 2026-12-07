@@ -1,0 +1,1636 @@
+{
+  "reference_url": "https://ai-shield-model-check.blacktree-fcd1fcc5.swedencentral.azurecontainerapps.io",
+  "checks": [
+    {
+      "model": "community_forensics",
+      "file": "30f86cc9bf87e615.jpg",
+      "actual": 1.9048455214942805e-05,
+      "expected": 1.904847158584744e-05,
+      "difference": 1.637090463530084e-11,
+      "same_decision": true,
+      "seconds": 1.7861737999992329,
+      "passed": true,
+      "tables": [
+        {
+          "headers": [
+            "model",
+            "AI-generation score",
+            "decision",
+            "threshold",
+            "detector ID"
+          ],
+          "data": [
+            [
+              "Community Forensics \u00b7 fine-tuned",
+              1.9048455214942805e-05,
+              "Below AI threshold",
+              0.6339887976646423,
+              "cf_finetune_v1_max_f1"
+            ]
+          ],
+          "metadata": null
+        },
+        {
+          "headers": [
+            "branch",
+            "value",
+            "value type",
+            "status",
+            "how to read it"
+          ],
+          "data": [
+            [
+              "Community Forensics",
+              "0.0%",
+              "AI-generation score",
+              "Applied",
+              "A single learned detector score. It does not provide the separate forensic and semantic signals shown by the other model."
+            ]
+          ],
+          "metadata": null
+        },
+        {
+          "headers": [
+            "feature",
+            "value"
+          ],
+          "data": [
+            [
+              "logit",
+              -10.868505
+            ]
+          ],
+          "metadata": null
+        },
+        {
+          "headers": [
+            "model",
+            "evaluation",
+            "accuracy"
+          ],
+          "data": [
+            [
+              "Community Forensics \u00b7 fine-tuned",
+              "Main test (640 images)",
+              "95.2%"
+            ],
+            [
+              "Community Forensics \u00b7 fine-tuned",
+              "Held-out generator (854 images)",
+              "96.6%"
+            ]
+          ],
+          "metadata": null
+        }
+      ]
+    },
+    {
+      "model": "community_forensics",
+      "file": "e220e4b6cad10f5c.jpg",
+      "actual": 0.06877589225769043,
+      "expected": 0.068776749074459,
+      "difference": 8.568167685768513e-07,
+      "same_decision": true,
+      "seconds": 0.8899600000004284,
+      "passed": true,
+      "tables": [
+        {
+          "headers": [
+            "model",
+            "AI-generation score",
+            "decision",
+            "threshold",
+            "detector ID"
+          ],
+          "data": [
+            [
+              "Community Forensics \u00b7 fine-tuned",
+              0.06877589225769043,
+              "Below AI threshold",
+              0.6339887976646423,
+              "cf_finetune_v1_max_f1"
+            ]
+          ],
+          "metadata": null
+        },
+        {
+          "headers": [
+            "branch",
+            "value",
+            "value type",
+            "status",
+            "how to read it"
+          ],
+          "data": [
+            [
+              "Community Forensics",
+              "6.9%",
+              "AI-generation score",
+              "Applied",
+              "A single learned detector score. It does not provide the separate forensic and semantic signals shown by the other model."
+            ]
+          ],
+          "metadata": null
+        },
+        {
+          "headers": [
+            "feature",
+            "value"
+          ],
+          "data": [
+            [
+              "logit",
+              -2.605647
+            ]
+          ],
+          "metadata": null
+        },
+        {
+          "headers": [
+            "model",
+            "evaluation",
+            "accuracy"
+          ],
+          "data": [
+            [
+              "Community Forensics \u00b7 fine-tuned",
+              "Main test (640 images)",
+              "95.2%"
+            ],
+            [
+              "Community Forensics \u00b7 fine-tuned",
+              "Held-out generator (854 images)",
+              "96.6%"
+            ]
+          ],
+          "metadata": null
+        }
+      ]
+    },
+    {
+      "model": "community_forensics",
+      "file": "4022308193f73760.jpg",
+      "actual": 0.015203663147985935,
+      "expected": 0.0152037199586629,
+      "difference": 5.6810676964808016e-08,
+      "same_decision": true,
+      "seconds": 0.9162443000022904,
+      "passed": true,
+      "tables": [
+        {
+          "headers": [
+            "model",
+            "AI-generation score",
+            "decision",
+            "threshold",
+            "detector ID"
+          ],
+          "data": [
+            [
+              "Community Forensics \u00b7 fine-tuned",
+              0.015203663147985935,
+              "Below AI threshold",
+              0.6339887976646423,
+              "cf_finetune_v1_max_f1"
+            ]
+          ],
+          "metadata": null
+        },
+        {
+          "headers": [
+            "branch",
+            "value",
+            "value type",
+            "status",
+            "how to read it"
+          ],
+          "data": [
+            [
+              "Community Forensics",
+              "1.5%",
+              "AI-generation score",
+              "Applied",
+              "A single learned detector score. It does not provide the separate forensic and semantic signals shown by the other model."
+            ]
+          ],
+          "metadata": null
+        },
+        {
+          "headers": [
+            "feature",
+            "value"
+          ],
+          "data": [
+            [
+              "logit",
+              -4.170898
+            ]
+          ],
+          "metadata": null
+        },
+        {
+          "headers": [
+            "model",
+            "evaluation",
+            "accuracy"
+          ],
+          "data": [
+            [
+              "Community Forensics \u00b7 fine-tuned",
+              "Main test (640 images)",
+              "95.2%"
+            ],
+            [
+              "Community Forensics \u00b7 fine-tuned",
+              "Held-out generator (854 images)",
+              "96.6%"
+            ]
+          ],
+          "metadata": null
+        }
+      ]
+    },
+    {
+      "model": "community_forensics",
+      "file": "000592_69c80e1d.jpg",
+      "actual": 0.9826921224594116,
+      "expected": 0.9826924800872804,
+      "difference": 3.5762786876336605e-07,
+      "same_decision": true,
+      "seconds": 0.9729268999944907,
+      "passed": true,
+      "tables": [
+        {
+          "headers": [
+            "model",
+            "AI-generation score",
+            "decision",
+            "threshold",
+            "detector ID"
+          ],
+          "data": [
+            [
+              "Community Forensics \u00b7 fine-tuned",
+              0.9826921224594116,
+              "Likely AI-generated",
+              0.6339887976646423,
+              "cf_finetune_v1_max_f1"
+            ]
+          ],
+          "metadata": null
+        },
+        {
+          "headers": [
+            "branch",
+            "value",
+            "value type",
+            "status",
+            "how to read it"
+          ],
+          "data": [
+            [
+              "Community Forensics",
+              "98.3%",
+              "AI-generation score",
+              "Applied",
+              "A single learned detector score. It does not provide the separate forensic and semantic signals shown by the other model."
+            ]
+          ],
+          "metadata": null
+        },
+        {
+          "headers": [
+            "feature",
+            "value"
+          ],
+          "data": [
+            [
+              "logit",
+              4.039134
+            ]
+          ],
+          "metadata": null
+        },
+        {
+          "headers": [
+            "model",
+            "evaluation",
+            "accuracy"
+          ],
+          "data": [
+            [
+              "Community Forensics \u00b7 fine-tuned",
+              "Main test (640 images)",
+              "95.2%"
+            ],
+            [
+              "Community Forensics \u00b7 fine-tuned",
+              "Held-out generator (854 images)",
+              "96.6%"
+            ]
+          ],
+          "metadata": null
+        }
+      ]
+    },
+    {
+      "model": "community_forensics",
+      "file": "000061_b8b2a6fa.jpg",
+      "actual": 0.9999188184738159,
+      "expected": 0.999918818473816,
+      "difference": 1.1102230246251565e-16,
+      "same_decision": true,
+      "seconds": 1.927866999998514,
+      "passed": true,
+      "tables": [
+        {
+          "headers": [
+            "model",
+            "AI-generation score",
+            "decision",
+            "threshold",
+            "detector ID"
+          ],
+          "data": [
+            [
+              "Community Forensics \u00b7 fine-tuned",
+              0.9999188184738159,
+              "Likely AI-generated",
+              0.6339887976646423,
+              "cf_finetune_v1_max_f1"
+            ]
+          ],
+          "metadata": null
+        },
+        {
+          "headers": [
+            "branch",
+            "value",
+            "value type",
+            "status",
+            "how to read it"
+          ],
+          "data": [
+            [
+              "Community Forensics",
+              "100.0%",
+              "AI-generation score",
+              "Applied",
+              "A single learned detector score. It does not provide the separate forensic and semantic signals shown by the other model."
+            ]
+          ],
+          "metadata": null
+        },
+        {
+          "headers": [
+            "feature",
+            "value"
+          ],
+          "data": [
+            [
+              "logit",
+              9.418826
+            ]
+          ],
+          "metadata": null
+        },
+        {
+          "headers": [
+            "model",
+            "evaluation",
+            "accuracy"
+          ],
+          "data": [
+            [
+              "Community Forensics \u00b7 fine-tuned",
+              "Main test (640 images)",
+              "95.2%"
+            ],
+            [
+              "Community Forensics \u00b7 fine-tuned",
+              "Held-out generator (854 images)",
+              "96.6%"
+            ]
+          ],
+          "metadata": null
+        }
+      ]
+    },
+    {
+      "model": "community_forensics",
+      "file": "000531_53799024.jpg",
+      "actual": 0.9770658612251282,
+      "expected": 0.9770658612251282,
+      "difference": 0.0,
+      "same_decision": true,
+      "seconds": 0.9525247999990825,
+      "passed": true,
+      "tables": [
+        {
+          "headers": [
+            "model",
+            "AI-generation score",
+            "decision",
+            "threshold",
+            "detector ID"
+          ],
+          "data": [
+            [
+              "Community Forensics \u00b7 fine-tuned",
+              0.9770658612251282,
+              "Likely AI-generated",
+              0.6339887976646423,
+              "cf_finetune_v1_max_f1"
+            ]
+          ],
+          "metadata": null
+        },
+        {
+          "headers": [
+            "branch",
+            "value",
+            "value type",
+            "status",
+            "how to read it"
+          ],
+          "data": [
+            [
+              "Community Forensics",
+              "97.7%",
+              "AI-generation score",
+              "Applied",
+              "A single learned detector score. It does not provide the separate forensic and semantic signals shown by the other model."
+            ]
+          ],
+          "metadata": null
+        },
+        {
+          "headers": [
+            "feature",
+            "value"
+          ],
+          "data": [
+            [
+              "logit",
+              3.751929
+            ]
+          ],
+          "metadata": null
+        },
+        {
+          "headers": [
+            "model",
+            "evaluation",
+            "accuracy"
+          ],
+          "data": [
+            [
+              "Community Forensics \u00b7 fine-tuned",
+              "Main test (640 images)",
+              "95.2%"
+            ],
+            [
+              "Community Forensics \u00b7 fine-tuned",
+              "Held-out generator (854 images)",
+              "96.6%"
+            ]
+          ],
+          "metadata": null
+        }
+      ]
+    },
+    {
+      "model": "forensic_semantic",
+      "file": "4acbf9e942907ccc.jpg",
+      "actual": 0.10156965440625214,
+      "expected": 0.1016627425518322,
+      "difference": 9.308814558006695e-05,
+      "same_decision": true,
+      "seconds": 16.664092200000596,
+      "passed": true,
+      "tables": [
+        {
+          "headers": [
+            "model",
+            "AI-generation score",
+            "decision",
+            "threshold",
+            "detector ID"
+          ],
+          "data": [
+            [
+              "AI Shield \u00b7 forensic + semantic",
+              0.10156965440625214,
+              "Below AI threshold",
+              0.36611184909624206,
+              "adapted_full_20261026T132144Z_58c9dad3"
+            ]
+          ],
+          "metadata": null
+        },
+        {
+          "headers": [
+            "branch",
+            "value",
+            "value type",
+            "status",
+            "how to read it"
+          ],
+          "data": [
+            [
+              "Texture & patterns",
+              "46.1%",
+              "AI-generation score",
+              "Applied",
+              "Looks for visual patterns associated with generated images."
+            ],
+            [
+              "Image anomalies",
+              "51.7%",
+              "Anomaly percentile",
+              "Applied",
+              "Measures unusual reconstruction error; this is not an AI probability."
+            ],
+            [
+              "Face detection",
+              "0.0%",
+              "Face applicability",
+              "Applied",
+              "Checks whether the face-specific model can contribute meaningful evidence."
+            ],
+            [
+              "Facial details",
+              "50.0%",
+              "Face model score",
+              "No valid face",
+              "Interpreted only when a valid face is detected."
+            ],
+            [
+              "Visual context",
+              "0.1%",
+              "AI-generation score",
+              "Applied",
+              "Examines higher-level patterns and relationships across image regions."
+            ]
+          ],
+          "metadata": null
+        },
+        {
+          "headers": [
+            "feature",
+            "value"
+          ],
+          "data": [
+            [
+              "effnet_logit",
+              -1.876572
+            ],
+            [
+              "effnet_prob",
+              0.132783
+            ],
+            [
+              "effnet_calibrated_prob",
+              0.46057
+            ],
+            [
+              "vae_recon_error",
+              0.011339
+            ],
+            [
+              "vae_recon_percentile",
+              0.516714
+            ],
+            [
+              "face_present",
+              0.0
+            ],
+            [
+              "num_faces",
+              0.0
+            ],
+            [
+              "largest_face_ratio",
+              0.0
+            ],
+            [
+              "face_confidence",
+              0.0
+            ],
+            [
+              "openforensics_applicable",
+              0.0
+            ],
+            [
+              "openforensics_prob_fake",
+              0.5
+            ],
+            [
+              "semantic_vit_logit",
+              -7.522702
+            ],
+            [
+              "semantic_vit_prob",
+              0.00054
+            ],
+            [
+              "semantic_attention_entropy",
+              0.992569
+            ],
+            [
+              "semantic_attention_focus",
+              0.008335
+            ],
+            [
+              "semantic_self_attention_entropy",
+              0.527711
+            ],
+            [
+              "semantic_self_attention_focus",
+              0.435498
+            ]
+          ],
+          "metadata": null
+        },
+        {
+          "headers": [
+            "model",
+            "evaluation",
+            "accuracy"
+          ],
+          "data": [
+            [
+              "AI Shield \u00b7 forensic + semantic",
+              "Main test (640 images)",
+              "82.3%"
+            ],
+            [
+              "AI Shield \u00b7 forensic + semantic",
+              "Held-out generator (854 images)",
+              "83.8%"
+            ]
+          ],
+          "metadata": null
+        }
+      ]
+    },
+    {
+      "model": "forensic_semantic",
+      "file": "82322189e6f3e00e.jpg",
+      "actual": 0.18936537379449778,
+      "expected": 0.1893722973063186,
+      "difference": 6.923511820827732e-06,
+      "same_decision": true,
+      "seconds": 3.69811060000211,
+      "passed": true,
+      "tables": [
+        {
+          "headers": [
+            "model",
+            "AI-generation score",
+            "decision",
+            "threshold",
+            "detector ID"
+          ],
+          "data": [
+            [
+              "AI Shield \u00b7 forensic + semantic",
+              0.18936537379449778,
+              "Below AI threshold",
+              0.36611184909624206,
+              "adapted_full_20261026T132144Z_58c9dad3"
+            ]
+          ],
+          "metadata": null
+        },
+        {
+          "headers": [
+            "branch",
+            "value",
+            "value type",
+            "status",
+            "how to read it"
+          ],
+          "data": [
+            [
+              "Texture & patterns",
+              "69.8%",
+              "AI-generation score",
+              "Applied",
+              "Looks for visual patterns associated with generated images."
+            ],
+            [
+              "Image anomalies",
+              "64.2%",
+              "Anomaly percentile",
+              "Applied",
+              "Measures unusual reconstruction error; this is not an AI probability."
+            ],
+            [
+              "Face detection",
+              "100.0%",
+              "Face applicability",
+              "Applied",
+              "Checks whether the face-specific model can contribute meaningful evidence."
+            ],
+            [
+              "Facial details",
+              "7.0%",
+              "Face model score",
+              "Applied",
+              "Interpreted only when a valid face is detected."
+            ],
+            [
+              "Visual context",
+              "0.0%",
+              "AI-generation score",
+              "Applied",
+              "Examines higher-level patterns and relationships across image regions."
+            ]
+          ],
+          "metadata": null
+        },
+        {
+          "headers": [
+            "feature",
+            "value"
+          ],
+          "data": [
+            [
+              "effnet_logit",
+              6.112241
+            ],
+            [
+              "effnet_prob",
+              0.997789
+            ],
+            [
+              "effnet_calibrated_prob",
+              0.698498
+            ],
+            [
+              "vae_recon_error",
+              0.013792
+            ],
+            [
+              "vae_recon_percentile",
+              0.641714
+            ],
+            [
+              "face_present",
+              1.0
+            ],
+            [
+              "num_faces",
+              1.0
+            ],
+            [
+              "largest_face_ratio",
+              0.174386
+            ],
+            [
+              "face_confidence",
+              3.088357
+            ],
+            [
+              "openforensics_applicable",
+              1.0
+            ],
+            [
+              "openforensics_prob_fake",
+              0.070333
+            ],
+            [
+              "semantic_vit_logit",
+              -9.881437
+            ],
+            [
+              "semantic_vit_prob",
+              5.1e-05
+            ],
+            [
+              "semantic_attention_entropy",
+              0.998696
+            ],
+            [
+              "semantic_attention_focus",
+              0.006593
+            ],
+            [
+              "semantic_self_attention_entropy",
+              0.806608
+            ],
+            [
+              "semantic_self_attention_focus",
+              0.125433
+            ]
+          ],
+          "metadata": null
+        },
+        {
+          "headers": [
+            "model",
+            "evaluation",
+            "accuracy"
+          ],
+          "data": [
+            [
+              "AI Shield \u00b7 forensic + semantic",
+              "Main test (640 images)",
+              "82.3%"
+            ],
+            [
+              "AI Shield \u00b7 forensic + semantic",
+              "Held-out generator (854 images)",
+              "83.8%"
+            ]
+          ],
+          "metadata": null
+        }
+      ]
+    },
+    {
+      "model": "forensic_semantic",
+      "file": "000585_885155ae.jpg",
+      "actual": 0.4533579166921415,
+      "expected": 0.454830990146571,
+      "difference": 0.001473073454429541,
+      "same_decision": true,
+      "seconds": 3.3934777000031318,
+      "passed": false,
+      "tables": [
+        {
+          "headers": [
+            "model",
+            "AI-generation score",
+            "decision",
+            "threshold",
+            "detector ID"
+          ],
+          "data": [
+            [
+              "AI Shield \u00b7 forensic + semantic",
+              0.4533579166921415,
+              "Likely AI-generated",
+              0.36611184909624206,
+              "adapted_full_20261026T132144Z_58c9dad3"
+            ]
+          ],
+          "metadata": null
+        },
+        {
+          "headers": [
+            "branch",
+            "value",
+            "value type",
+            "status",
+            "how to read it"
+          ],
+          "data": [
+            [
+              "Texture & patterns",
+              "76.7%",
+              "AI-generation score",
+              "Applied",
+              "Looks for visual patterns associated with generated images."
+            ],
+            [
+              "Image anomalies",
+              "90.1%",
+              "Anomaly percentile",
+              "Applied",
+              "Measures unusual reconstruction error; this is not an AI probability."
+            ],
+            [
+              "Face detection",
+              "100.0%",
+              "Face applicability",
+              "Applied",
+              "Checks whether the face-specific model can contribute meaningful evidence."
+            ],
+            [
+              "Facial details",
+              "0.0%",
+              "Face model score",
+              "Applied",
+              "Interpreted only when a valid face is detected."
+            ],
+            [
+              "Visual context",
+              "0.0%",
+              "AI-generation score",
+              "Applied",
+              "Examines higher-level patterns and relationships across image regions."
+            ]
+          ],
+          "metadata": null
+        },
+        {
+          "headers": [
+            "feature",
+            "value"
+          ],
+          "data": [
+            [
+              "effnet_logit",
+              8.903859
+            ],
+            [
+              "effnet_prob",
+              0.999864
+            ],
+            [
+              "effnet_calibrated_prob",
+              0.766556
+            ],
+            [
+              "vae_recon_error",
+              0.023209
+            ],
+            [
+              "vae_recon_percentile",
+              0.901143
+            ],
+            [
+              "face_present",
+              1.0
+            ],
+            [
+              "num_faces",
+              2.0
+            ],
+            [
+              "largest_face_ratio",
+              0.054932
+            ],
+            [
+              "face_confidence",
+              2.18885
+            ],
+            [
+              "openforensics_applicable",
+              1.0
+            ],
+            [
+              "openforensics_prob_fake",
+              0.000347
+            ],
+            [
+              "semantic_vit_logit",
+              -8.446756
+            ],
+            [
+              "semantic_vit_prob",
+              0.000215
+            ],
+            [
+              "semantic_attention_entropy",
+              0.997816
+            ],
+            [
+              "semantic_attention_focus",
+              0.007475
+            ],
+            [
+              "semantic_self_attention_entropy",
+              0.683206
+            ],
+            [
+              "semantic_self_attention_focus",
+              0.164023
+            ]
+          ],
+          "metadata": null
+        },
+        {
+          "headers": [
+            "model",
+            "evaluation",
+            "accuracy"
+          ],
+          "data": [
+            [
+              "AI Shield \u00b7 forensic + semantic",
+              "Main test (640 images)",
+              "82.3%"
+            ],
+            [
+              "AI Shield \u00b7 forensic + semantic",
+              "Held-out generator (854 images)",
+              "83.8%"
+            ]
+          ],
+          "metadata": null
+        }
+      ]
+    },
+    {
+      "model": "forensic_semantic",
+      "file": "c50c80feb510adb3.jpg",
+      "actual": 0.0659741996535309,
+      "expected": 0.0659847080112191,
+      "difference": 1.0508357688204795e-05,
+      "same_decision": true,
+      "seconds": 3.112196000001859,
+      "passed": true,
+      "tables": [
+        {
+          "headers": [
+            "model",
+            "AI-generation score",
+            "decision",
+            "threshold",
+            "detector ID"
+          ],
+          "data": [
+            [
+              "AI Shield \u00b7 forensic + semantic",
+              0.0659741996535309,
+              "Below AI threshold",
+              0.36611184909624206,
+              "adapted_full_20261026T132144Z_58c9dad3"
+            ]
+          ],
+          "metadata": null
+        },
+        {
+          "headers": [
+            "branch",
+            "value",
+            "value type",
+            "status",
+            "how to read it"
+          ],
+          "data": [
+            [
+              "Texture & patterns",
+              "38.8%",
+              "AI-generation score",
+              "Applied",
+              "Looks for visual patterns associated with generated images."
+            ],
+            [
+              "Image anomalies",
+              "51.3%",
+              "Anomaly percentile",
+              "Applied",
+              "Measures unusual reconstruction error; this is not an AI probability."
+            ],
+            [
+              "Face detection",
+              "0.0%",
+              "Face applicability",
+              "Applied",
+              "Checks whether the face-specific model can contribute meaningful evidence."
+            ],
+            [
+              "Facial details",
+              "50.0%",
+              "Face model score",
+              "No valid face",
+              "Interpreted only when a valid face is detected."
+            ],
+            [
+              "Visual context",
+              "0.0%",
+              "AI-generation score",
+              "Applied",
+              "Examines higher-level patterns and relationships across image regions."
+            ]
+          ],
+          "metadata": null
+        },
+        {
+          "headers": [
+            "feature",
+            "value"
+          ],
+          "data": [
+            [
+              "effnet_logit",
+              -4.264633
+            ],
+            [
+              "effnet_prob",
+              0.013862
+            ],
+            [
+              "effnet_calibrated_prob",
+              0.387831
+            ],
+            [
+              "vae_recon_error",
+              0.011285
+            ],
+            [
+              "vae_recon_percentile",
+              0.512857
+            ],
+            [
+              "face_present",
+              0.0
+            ],
+            [
+              "num_faces",
+              0.0
+            ],
+            [
+              "largest_face_ratio",
+              0.0
+            ],
+            [
+              "face_confidence",
+              0.0
+            ],
+            [
+              "openforensics_applicable",
+              0.0
+            ],
+            [
+              "openforensics_prob_fake",
+              0.5
+            ],
+            [
+              "semantic_vit_logit",
+              -9.745802
+            ],
+            [
+              "semantic_vit_prob",
+              5.9e-05
+            ],
+            [
+              "semantic_attention_entropy",
+              0.991057
+            ],
+            [
+              "semantic_attention_focus",
+              0.010751
+            ],
+            [
+              "semantic_self_attention_entropy",
+              0.907823
+            ],
+            [
+              "semantic_self_attention_focus",
+              0.048862
+            ]
+          ],
+          "metadata": null
+        },
+        {
+          "headers": [
+            "model",
+            "evaluation",
+            "accuracy"
+          ],
+          "data": [
+            [
+              "AI Shield \u00b7 forensic + semantic",
+              "Main test (640 images)",
+              "82.3%"
+            ],
+            [
+              "AI Shield \u00b7 forensic + semantic",
+              "Held-out generator (854 images)",
+              "83.8%"
+            ]
+          ],
+          "metadata": null
+        }
+      ]
+    },
+    {
+      "model": "forensic_semantic",
+      "file": "000675_7c8c8d83.jpg",
+      "actual": 0.8504542890268644,
+      "expected": 0.8487200966924004,
+      "difference": 0.0017341923344639243,
+      "same_decision": true,
+      "seconds": 3.6221223000029568,
+      "passed": false,
+      "tables": [
+        {
+          "headers": [
+            "model",
+            "AI-generation score",
+            "decision",
+            "threshold",
+            "detector ID"
+          ],
+          "data": [
+            [
+              "AI Shield \u00b7 forensic + semantic",
+              0.8504542890268644,
+              "Likely AI-generated",
+              0.36611184909624206,
+              "adapted_full_20261026T132144Z_58c9dad3"
+            ]
+          ],
+          "metadata": null
+        },
+        {
+          "headers": [
+            "branch",
+            "value",
+            "value type",
+            "status",
+            "how to read it"
+          ],
+          "data": [
+            [
+              "Texture & patterns",
+              "37.8%",
+              "AI-generation score",
+              "Applied",
+              "Looks for visual patterns associated with generated images."
+            ],
+            [
+              "Image anomalies",
+              "74.3%",
+              "Anomaly percentile",
+              "Applied",
+              "Measures unusual reconstruction error; this is not an AI probability."
+            ],
+            [
+              "Face detection",
+              "0.0%",
+              "Face applicability",
+              "Applied",
+              "Checks whether the face-specific model can contribute meaningful evidence."
+            ],
+            [
+              "Facial details",
+              "50.0%",
+              "Face model score",
+              "No valid face",
+              "Interpreted only when a valid face is detected."
+            ],
+            [
+              "Visual context",
+              "100.0%",
+              "AI-generation score",
+              "Applied",
+              "Examines higher-level patterns and relationships across image regions."
+            ]
+          ],
+          "metadata": null
+        },
+        {
+          "headers": [
+            "feature",
+            "value"
+          ],
+          "data": [
+            [
+              "effnet_logit",
+              -4.611434
+            ],
+            [
+              "effnet_prob",
+              0.00984
+            ],
+            [
+              "effnet_calibrated_prob",
+              0.377595
+            ],
+            [
+              "vae_recon_error",
+              0.016159
+            ],
+            [
+              "vae_recon_percentile",
+              0.743
+            ],
+            [
+              "face_present",
+              0.0
+            ],
+            [
+              "num_faces",
+              0.0
+            ],
+            [
+              "largest_face_ratio",
+              0.0
+            ],
+            [
+              "face_confidence",
+              0.0
+            ],
+            [
+              "openforensics_applicable",
+              0.0
+            ],
+            [
+              "openforensics_prob_fake",
+              0.5
+            ],
+            [
+              "semantic_vit_logit",
+              9.491728
+            ],
+            [
+              "semantic_vit_prob",
+              0.999925
+            ],
+            [
+              "semantic_attention_entropy",
+              0.996975
+            ],
+            [
+              "semantic_attention_focus",
+              0.007244
+            ],
+            [
+              "semantic_self_attention_entropy",
+              0.678566
+            ],
+            [
+              "semantic_self_attention_focus",
+              0.192343
+            ]
+          ],
+          "metadata": null
+        },
+        {
+          "headers": [
+            "model",
+            "evaluation",
+            "accuracy"
+          ],
+          "data": [
+            [
+              "AI Shield \u00b7 forensic + semantic",
+              "Main test (640 images)",
+              "82.3%"
+            ],
+            [
+              "AI Shield \u00b7 forensic + semantic",
+              "Held-out generator (854 images)",
+              "83.8%"
+            ]
+          ],
+          "metadata": null
+        }
+      ]
+    },
+    {
+      "model": "forensic_semantic",
+      "file": "000264_be9766d5.jpg",
+      "actual": 0.9382269368525051,
+      "expected": 0.9380743666432286,
+      "difference": 0.00015257020927650355,
+      "same_decision": true,
+      "seconds": 3.0644478000031086,
+      "passed": true,
+      "tables": [
+        {
+          "headers": [
+            "model",
+            "AI-generation score",
+            "decision",
+            "threshold",
+            "detector ID"
+          ],
+          "data": [
+            [
+              "AI Shield \u00b7 forensic + semantic",
+              0.9382269368525051,
+              "Likely AI-generated",
+              0.36611184909624206,
+              "adapted_full_20261026T132144Z_58c9dad3"
+            ]
+          ],
+          "metadata": null
+        },
+        {
+          "headers": [
+            "branch",
+            "value",
+            "value type",
+            "status",
+            "how to read it"
+          ],
+          "data": [
+            [
+              "Texture & patterns",
+              "73.6%",
+              "AI-generation score",
+              "Applied",
+              "Looks for visual patterns associated with generated images."
+            ],
+            [
+              "Image anomalies",
+              "74.4%",
+              "Anomaly percentile",
+              "Applied",
+              "Measures unusual reconstruction error; this is not an AI probability."
+            ],
+            [
+              "Face detection",
+              "0.0%",
+              "Face applicability",
+              "Applied",
+              "Checks whether the face-specific model can contribute meaningful evidence."
+            ],
+            [
+              "Facial details",
+              "50.0%",
+              "Face model score",
+              "No valid face",
+              "Interpreted only when a valid face is detected."
+            ],
+            [
+              "Visual context",
+              "100.0%",
+              "AI-generation score",
+              "Applied",
+              "Examines higher-level patterns and relationships across image regions."
+            ]
+          ],
+          "metadata": null
+        },
+        {
+          "headers": [
+            "feature",
+            "value"
+          ],
+          "data": [
+            [
+              "effnet_logit",
+              7.573417
+            ],
+            [
+              "effnet_prob",
+              0.999486
+            ],
+            [
+              "effnet_calibrated_prob",
+              0.735504
+            ],
+            [
+              "vae_recon_error",
+              0.016185
+            ],
+            [
+              "vae_recon_percentile",
+              0.743857
+            ],
+            [
+              "face_present",
+              0.0
+            ],
+            [
+              "num_faces",
+              0.0
+            ],
+            [
+              "largest_face_ratio",
+              0.0
+            ],
+            [
+              "face_confidence",
+              0.0
+            ],
+            [
+              "openforensics_applicable",
+              0.0
+            ],
+            [
+              "openforensics_prob_fake",
+              0.5
+            ],
+            [
+              "semantic_vit_logit",
+              8.227804
+            ],
+            [
+              "semantic_vit_prob",
+              0.999733
+            ],
+            [
+              "semantic_attention_entropy",
+              0.984978
+            ],
+            [
+              "semantic_attention_focus",
+              0.010262
+            ],
+            [
+              "semantic_self_attention_entropy",
+              0.628615
+            ],
+            [
+              "semantic_self_attention_focus",
+              0.296453
+            ]
+          ],
+          "metadata": null
+        },
+        {
+          "headers": [
+            "model",
+            "evaluation",
+            "accuracy"
+          ],
+          "data": [
+            [
+              "AI Shield \u00b7 forensic + semantic",
+              "Main test (640 images)",
+              "82.3%"
+            ],
+            [
+              "AI Shield \u00b7 forensic + semantic",
+              "Held-out generator (854 images)",
+              "83.8%"
+            ]
+          ],
+          "metadata": null
+        }
+      ]
+    },
+    {
+      "model": "community_forensics",
+      "file": "30f86cc9bf87e615.jpg",
+      "actual": 1.9048455214942805e-05,
+      "expected": 1.904847158584744e-05,
+      "difference": 1.637090463530084e-11,
+      "same_decision": true,
+      "seconds": 4.544485400001577,
+      "passed": true,
+      "tables": [
+        {
+          "headers": [
+            "model",
+            "AI-generation score",
+            "decision",
+            "threshold",
+            "detector ID"
+          ],
+          "data": [
+            [
+              "Community Forensics \u00b7 fine-tuned",
+              1.9048455214942805e-05,
+              "Below AI threshold",
+              0.6339887976646423,
+              "cf_finetune_v1_max_f1"
+            ]
+          ],
+          "metadata": null
+        },
+        {
+          "headers": [
+            "branch",
+            "value",
+            "value type",
+            "status",
+            "how to read it"
+          ],
+          "data": [
+            [
+              "Community Forensics",
+              "0.0%",
+              "AI-generation score",
+              "Applied",
+              "A single learned detector score. It does not provide the separate forensic and semantic signals shown by the other model."
+            ]
+          ],
+          "metadata": null
+        },
+        {
+          "headers": [
+            "feature",
+            "value"
+          ],
+          "data": [
+            [
+              "logit",
+              -10.868505
+            ]
+          ],
+          "metadata": null
+        },
+        {
+          "headers": [
+            "model",
+            "evaluation",
+            "accuracy"
+          ],
+          "data": [
+            [
+              "Community Forensics \u00b7 fine-tuned",
+              "Main test (640 images)",
+              "95.2%"
+            ],
+            [
+              "Community Forensics \u00b7 fine-tuned",
+              "Held-out generator (854 images)",
+              "96.6%"
+            ]
+          ],
+          "metadata": null
+        }
+      ]
+    }
+  ]
+}

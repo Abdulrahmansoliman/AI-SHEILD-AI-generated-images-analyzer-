@@ -1,0 +1,60 @@
+{
+  "records": [
+    {
+      "step": "initial",
+      "model": "community_forensics",
+      "threshold": 0.6339887976646423
+    },
+    {
+      "step": "upload 30f86cc9bf87e615.jpg",
+      "model": "community_forensics",
+      "threshold": 0.6339887976646423
+    },
+    {
+      "step": "completed analysis",
+      "model": "community_forensics",
+      "threshold": 0.6339887976646423,
+      "score": 0.000019048455214942805,
+      "caption": "Decision threshold\n63%\nAdjust in analysis settings"
+    },
+    {
+      "step": "upload e220e4b6cad10f5c.jpg",
+      "model": "community_forensics",
+      "threshold": 0.6339887976646423
+    },
+    {
+      "step": "completed analysis",
+      "model": "community_forensics",
+      "threshold": 0.6339887976646423,
+      "score": 0.06877589225769043,
+      "caption": "Decision threshold\n63%\nAdjust in analysis settings"
+    },
+    {
+      "step": "manually set 80%",
+      "model": "community_forensics",
+      "threshold": 0.8
+    },
+    {
+      "step": "upload 4022308193f73760.jpg",
+      "model": "community_forensics",
+      "threshold": 0.8
+    },
+    {
+      "step": "Clear restores default",
+      "model": "community_forensics",
+      "threshold": 0.6339887976646423
+    },
+    {
+      "step": "switch to forensic + semantic",
+      "model": "forensic_semantic",
+      "threshold": 0.36611184909624206
+    },
+    {
+      "step": "switch back to CF",
+      "model": "community_forensics",
+      "threshold": 0.6339887976646423
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

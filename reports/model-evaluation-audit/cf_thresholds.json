@@ -1,0 +1,12 @@
+{
+  "baseline": {
+    "fpr_target_threshold": 0.026667695492506027,
+    "max_f1": 0.0006862414302304387,
+    "target_fpr": 0.05
+  },
+  "finetuned": {
+    "fpr_target_threshold": 0.7482541799545288,
+    "max_f1": 0.6339887976646423,
+    "target_fpr": 0.05
+  }
+}

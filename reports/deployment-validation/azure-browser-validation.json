@@ -1,0 +1,27 @@
+{
+  "url": "https://ai-shield-model-check.blacktree-fcd1fcc5.swedencentral.azurecontainerapps.io",
+  "canvas": "rgb(8, 12, 19)",
+  "mobileOverflow": false,
+  "reports": [
+    {
+      "model": "community_forensics",
+      "score": 0.000019048455214942805,
+      "seconds": 1.52,
+      "threshold": 0.6339887976646423
+    },
+    {
+      "model": "forensic_semantic",
+      "score": 0.040436857471212284,
+      "seconds": 17.071,
+      "threshold": 0.36611184909624206
+    },
+    {
+      "model": "community_forensics",
+      "score": 0.000019048455214942805,
+      "seconds": 5.874,
+      "threshold": 0.6339887976646423
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

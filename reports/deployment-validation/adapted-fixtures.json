@@ -1,0 +1,38 @@
+[
+  {
+    "filename": "4acbf9e942907ccc.jpg",
+    "sha256": "3e842beda9b7324801522bf88734d83fbae3304461d9f6a8c9941bc09ef29fa8",
+    "score": 0.1016627425518322,
+    "label": 0
+  },
+  {
+    "filename": "82322189e6f3e00e.jpg",
+    "sha256": "33ec77149a16c005d5f1bbd9e6e56f9755f3edcba5e9d8d861844d0284fd0da3",
+    "score": 0.1893722973063186,
+    "label": 0
+  },
+  {
+    "filename": "000585_885155ae.jpg",
+    "sha256": "e76606af778a2b70cd31470b4b96bbbcb813f267f0ee6d2d953bb9c8cd41f84b",
+    "score": 0.454830990146571,
+    "label": 1
+  },
+  {
+    "filename": "c50c80feb510adb3.jpg",
+    "sha256": "9bf046d443d6791bf8ed9617a306531f75f0f64f8bf23a2c1cbc128d3d4377c6",
+    "score": 0.0659847080112191,
+    "label": 0
+  },
+  {
+    "filename": "000675_7c8c8d83.jpg",
+    "sha256": "afc8d184d732053e9ddd47f8505c6821e2111652f2636058b1bfe1f39f8128c9",
+    "score": 0.8487200966924004,
+    "label": 1
+  },
+  {
+    "filename": "000264_be9766d5.jpg",
+    "sha256": "050295ededce6bcb455cc06dfc2e7738a645e3124c49d2d13fd9c3d65c6d6702",
+    "score": 0.9380743666432286,
+    "label": 1
+  }
+]
