@@ -1,0 +1,192 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=19mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,xcolor,booktabs,tabularx,tikz,fancyhdr,hyperref,titlesec}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{HTML}{17334D}
+\definecolor{teal}{HTML}{087F8C}
+\definecolor{pale}{HTML}{EFF6F8}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,
+ pdftitle={AI Shield - Product Design},pdfauthor={Abdelrahman Soliman}}
+\titleformat{\section}{\large\bfseries\color{navy}}{}{0pt}{}[\color{teal!45}\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{navy}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt}{6pt}
+\titlespacing*{\subsection}{0pt}{8pt}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{navy}{AI SHIELD / PRODUCT DESIGN}}
+\fancyhead[R]{\small Midterm deliverables}
+\fancyfoot[L]{\scriptsize Abdelrahman Soliman | Computational Sciences}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\begin{document}
+\begingroup
+\setlength{\fboxsep}{10pt}
+\colorbox{navy}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+\color{white}{\Huge\bfseries AI Shield}\par\vspace{4pt}
+\small PRODUCT DESIGN\quad |\quad MIDTERM DELIVERABLES}}
+\endgroup
+\vspace{5pt}
+{\small Computational Sciences\hfill Updated 27 October 2026}\par
+A practical image-checking product combining detection with supporting evidence.
+
+\section*{1. Scope and product goals}
+AI Shield helps people assess an image before sharing or relying on it. A user uploads one JPEG, PNG or WebP image and receives detector results alongside available metadata and signed provenance. A low AI score does not certify that an image, caption or event is authentic.
+
+The goal is useful accuracy with manageable additional training and running costs. Reuse pretrained models and combine complementary approaches where they improve the product. Reducing repeated training on many generators is an aim, not an established result; the models still inherit their original pretraining.
+
+\subsection*{Current status}
+Completed: CF adaptation, adaptation of the original full pipeline, three diagnostic notebooks, and a local CF + EXIF/C2PA backend. Planned: integrate the second detector, build the new website and deploy it. Later: context checks and short-video support. The existing Hugging Face demo still uses the old detector. \href{https://app.notion.com/p/3d4b28a9701681b08a4ecf17f2c617d5}{[Project status]}
+
+\subsection*{Design pillars --- what matters and why}
+\textbf{Clarity:} separate predictions from recorded evidence so users understand what each result supports. Missing metadata means unknown; Photoshop metadata does not mean AI-generated. \textbf{Efficiency:} reuse pretrained features and measure the value of each added component. \textbf{Reliability:} explain uncertainty and compare models on the same images. \textbf{Privacy:} avoid retaining uploads by default because images may contain personal information.
+
+\section*{2. Concept: model development and decisions}
+\textbf{Stage 1 --- forensic model.} EfficientNet-B0 is a convolutional neural network (CNN): its filters learn spatial patterns such as textures and edges. I adapted it for real/generated classification. A variational autoencoder (VAE) added reconstruction-error signals; a face-specific OpenForensics model supplied evidence where applicable.
+
+\textbf{Stage 2 --- semantic model.} A pretrained Vision Transformer (ViT) represents image patches and uses self-attention to relate them. My custom attention head learned which visual features help classification. Logistic regression combined the branch signals. These learned relationships do not verify historical facts or captions.
+
+\textbf{Stage 3 --- Community Forensics.} I used transfer learning: reuse pretrained features, train the decision head, then fine-tune CF's final two transformer blocks while earlier layers stay frozen. This limits the parameters updated during adaptation. CF became the strongest evaluated detector. \href{https://github.com/JeongsooP/Community-Forensics}{[CF implementation]}
+
+\textbf{Stage 4 --- adapt the original pipeline.} I fine-tuned the EfficientNet and semantic heads and selected final layers, kept VAE/face models frozen, and refitted the full 17-feature fusion. This tests whether complementary learned signals improve the final prediction. \href{https://colab.research.google.com/drive/1jN1QXPyuoh-aKnrrofEYc1kLQW2aYAaz}{[Training notebook]}
+
+\newpage
+\subsection*{Results that guide the product}
+Both adaptations used Dataset v1: real photographs from Open Images V7 and outputs from multiple generators in Qwen-Image-Bench. For the original pipeline, 2,990 training images were divided into branch training (2,051), calibration (481) and fusion fitting (458), with a separate 640-image validation set. The shared collection does not imply equal per-model data or compute. \href{https://storage.googleapis.com/openimages/web/download_v7.html}{[Open Images]} \href{https://huggingface.co/datasets/Qwen/Qwen-Image-Bench}{[Qwen-Image-Bench]}
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{Xrr}
+\toprule
+\textbf{Detector} & \textbf{Main test} & \textbf{Held-out generator}\\
+ & \textbf{640 images} & \textbf{854 images}\\
+\midrule
+Original saved full pipeline & 58.28\% & 55.04\%\\
+Adapted full pipeline & 82.34\% & 83.84\%\\
+Fine-tuned Community Forensics & \textbf{95.16\%} & \textbf{96.60\%}\\
+\bottomrule
+\end{tabularx}\end{center}
+Source: saved project results. The held-out generated images are from GPT-Image-2, excluded from this project's adaptation training, but not necessarily from upstream pretraining. \href{https://drive.google.com/file/d/1DQ0WQXJqa-irn8wZ0pbbtfVkcJqs4LMP/view}{[Run report]}
+
+Decision: CF remains primary. My adapted pipeline improved by 24.06 percentage points on the main test, but still trails CF. Three diagnostic notebooks found no clear overall improvement from simpler fusion variants. The plan is to deploy both and show their outputs separately; averaging them is not justified yet. \href{https://drive.google.com/drive/folders/1_htnscO9Pc_zuFG6WOxgFSXs0NFrHWVw}{[Diagnostics]}
+
+\subsection*{How the scores are produced}
+\textbf{Feature fusion.} The original pipeline combines 17 standardized signals, including branch scores, attention summaries and auxiliary outputs:
+\[
+ s(x)=\sigma\!\left(w^\top z(x)+b\right),\qquad
+ \widehat y=\mathbf{1}\{s(x)\geq\tau\}.
+\]
+Here $z(x)$ contains the signals, $w$ contains learned weights, and the sigmoid $\sigma$ maps their weighted sum to a score. Fusion is fitted on reserved training images, separately from branch training. Validation selects the threshold $\tau$; test images do not fit weights or thresholds.
+
+\textbf{Operating point.} Maximum-F1 thresholds are approximately 0.366 for adapted fusion and 0.634 for CF. Precision asks how many flagged images are generated; recall asks how many generated images are caught. F1 balances both. Calibration checks whether scores match observed frequencies; a score is not a guaranteed probability.
+
+\subsection*{Checks before release}
+\textbf{Generalization and shortcut learning.} All real images in the held-out set are JPEG and all generated images are PNG. A model could learn source/encoding cues rather than generation traces. Re-encode both classes consistently, test compression/resizing and evaluate fresh sources to check robustness to distribution shift. This risk is not proof that a shortcut was learned. \href{https://drive.google.com/drive/folders/1_htnscO9Pc_zuFG6WOxgFSXs0NFrHWVw}{[Diagnostics]}
+
+Efficiency: on the same warm A100 setup, median time was about 23 ms/image for CF and 183 ms for my adapted pipeline. This includes decoding/preprocessing but excludes model loading, API and provenance; the adapted semantic path repeats inputs for consistency. Measure memory, training effort and end-to-end latency on the eventual host before claiming deployment savings. \href{https://app.notion.com/p/3d4b28a9701681b08a4ecf17f2c617d5}{[Project status]}
+
+\subsection*{Comps --- comparable product: Hive}
+Hive offers AI-image and deepfake detection. AI Shield focuses on a smaller product with adapted detectors and clear supporting evidence. Matching Hive with less additional training is a long-term ambition; no matched comparison currently demonstrates equal accuracy or lower cost. \href{https://docs.thehive.ai/docs/ai-image-and-video-detection}{[Hive documentation]}
+
+\newpage
+\section*{3. Architecture and evidence layers}
+\begin{center}
+\begin{tikzpicture}[font=\small,
+ box/.style={draw=navy!55,rounded corners=3pt,fill=pale,
+ align=center,minimum height=11mm},
+ planned/.style={box,dashed},
+ arr/.style={-{Latex[length=2mm]},draw=navy!70}]
+\node[planned,text width=10cm] (ui)
+ {Browser: upload, preview, results\\React / Next.js candidate};
+\node[box,text width=10cm,below=7mm of ui] (api)
+ {Python / FastAPI\\Works locally; public host unresolved};
+\node[box,text width=3cm,below=9mm of api,xshift=-5.1cm] (cf)
+ {Fine-tuned CF\\Primary detector};
+\node[planned,text width=3cm,right=3mm of cf] (own)
+ {Adapted pipeline\\Next integration};
+\node[box,text width=3cm,right=3mm of own] (prov)
+ {ExifTool + C2PA\\Recorded evidence};
+\node[planned,text width=3cm,right=3mm of prov] (ctx)
+ {Context + sources\\Later phase};
+\node[box,text width=13cm,below=10mm of own,xshift=1.7cm] (report)
+ {One report: separate scores, disagreement and supporting evidence\\
+ No automatic averaging of detector and provenance signals};
+\draw[arr] (ui)--(api);
+\foreach \n in {cf,own,prov,ctx}{
+ \draw[arr] (api.south)--++(0,-4mm)-|(\n.north);
+ \draw[arr] (\n.south)--++(0,-4mm)-|(report.north);
+}
+\end{tikzpicture}
+\end{center}
+CF and provenance work locally; the second detector and context are planned integrations. The frontend is proposed. Training stays in Colab; the server loads fixed checkpoints.
+
+\subsection*{Why this architecture}
+Use one Python/FastAPI backend initially so detection and provenance share the upload flow. The frontend calls POST /analyze and displays the report; weights stay on the server. Add the adapted pipeline as a parallel detector and label disagreements. Use no account database or image history initially; add a queue only if measured waiting times or concurrency require it.
+
+\subsection*{Recorded provenance --- implemented locally}
+ExifTool reads available camera/device information, software, timestamps and GPS. C2PA checks signed credentials, content integrity and trust status. These are supporting records, not a second AI classifier. No credentials means no signed provenance was found, not that the image is fake. Keep GPS opt-in and do not modify detector scores automatically. \href{https://github.com/exiftool/exiftool}{[ExifTool]} \href{https://spec.c2pa.org/specifications/specifications/2.3/specs/C2PA_Specification.html}{[C2PA specification]}
+
+\subsection*{Context checks --- planned}
+A missed AI-generated Gandhi selfie motivates checking the depicted scene and optional caption beyond visual patterns. An image-understanding model could identify a possible contradiction and consult reliable references, returning its explanation, sources and uncertainty. The cause of the original miss is unverified.
+
+Context is separate from the existing semantic attention branch. Actors, reenactments, ordinary edits and misleading captions can also produce apparent inconsistencies. Show context findings separately and test warning correctness, false alarms, added latency and cost before using them in a detection decision. No accuracy improvement from this layer has been established.
+
+\newpage
+\section*{4. Deployment environment}
+The intended product is a browser-based image checker: users upload a file without installing software. The first release focuses on individual image checks, with clear results and a retry path; bulk analysis and video remain outside this release.
+Hosting is unresolved. Oracle A1 provisioning was blocked by capacity; Azure was blocked by university verification. Neither deployment completed. Oracle remains an option, and Vercel is a candidate frontend host; free hosting or suitable performance is not assumed. \href{https://app.notion.com/p/3d4b28a9701681b08a4ecf17f2c617d5}{[Project status]}
+
+Select the host after checking compatibility, memory, response time, availability and cost. Before public access, configure HTTPS, upload limits, rate limits, timeouts and temporary-file cleanup. Context hosting is undecided; disclose and obtain permission for any image transfer to an external provider.
+
+\section*{5. Development environment}
+Use the local Python/Git repository for the API and tests and Colab/Drive for training and saved artifacts. Core tools are PyTorch, FastAPI, ExifTool and the C2PA SDK. Preserve checkpoint hashes, preprocessing, thresholds and reference predictions. The local CF/provenance integration has a recorded 38-test passing run plus six reference-image API checks; dual-model integration still needs its own checks.
+
+\section*{6. Branding and frontend design}
+Visual direction: keep the AI Shield name and a calm, evidence-focused identity. Use a light background, dark readable text, restrained blue/teal accents and consistent spacing. Reserve warning colors for actionable issues; never use color alone to communicate a result.
+
+User journey: upload $\rightarrow$ preview $\rightarrow$ analyze $\rightarrow$ review results. Show file requirements before upload, a clear processing state, helpful errors and an easy retry. Start with this workflow rather than a marketing page. Use responsive layouts, keyboard-accessible controls and readable text.
+
+Results layout: Detection shows CF as primary and the adapted pipeline as secondary, each clearly labeled, with a brief disagreement explanation. Metadata lists available records; Signed Provenance reports credential status. A later Context panel will show claims, sources and uncertainty. Keep technical details expandable. Never label an image "verified real" solely because its score is low.
+
+Frontend approach: a small React interface is the starting choice; Next.js is optional. Evaluate v0 or Lovable with one upload/results prototype, then choose based on code quality, API integration, accessibility and maintainability. These tools help build the interface; they do not validate the detector. \href{https://v0.app/docs/full-stack-apps}{[v0]} \href{https://docs.lovable.dev/introduction/welcome}{[Lovable]}
+
+\section*{7. Next delivery steps}
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item Finish matched compression/resize and fresh-source checks.
+\item Integrate the adapted pipeline alongside CF and verify both API outputs.
+\item Build and test the upload/results prototype.
+\item Resolve hosting and measure end-to-end performance.
+\item Add context checks only after the core image product is stable.
+\end{enumerate}
+\newpage
+\section*{Submission companion: links and demo}
+This page supports the midterm submission; the preceding sections are the product design document.
+
+\subsection*{Working links}
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item \href{https://github.com/Abdulrahmansoliman/AI-SHEILD-MINI-CAPSTONE}{GitHub --- source repository}
+\item \href{https://app.notion.com/p/3d4b28a9701681b08a4ecf17f2c617d5}{Notion --- project progress and decisions}
+\item \href{https://docs.google.com/presentation/d/1JoESgiaO4YmpZz-RyHJruzWqKdzWtdqI7vRFd77VVNk/edit}{Presentation slides}
+\item \href{https://www.overleaf.com/project/6ae0c29e81776eff66a00ba9}{Overleaf --- write-up project}
+\item \href{https://docs.google.com/document/d/165W2ccHc046GZEtOXRMTGE8tRscBUHqNXV0w8-VOURg/edit}{Submission report --- coversheet and design document}
+\item \href{https://huggingface.co/spaces/AbdelrahmanSoliman/AI_sheild}{Legacy demo --- old detector, not the current CF backend}
+\end{itemize}
+\textbf{Current public deployment:} pending. \textbf{Video link:} pending recording and upload. The legacy demo must not be presented as the new system.
+
+\subsection*{Video walkthrough --- target 4 minutes 30 seconds}
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+\textbf{Time} & \textbf{What to show}\\\midrule
+0:00--0:30 & Problem, intended user and product goal.\\
+0:30--1:20 & Original forensic/semantic pipeline, adaptation, and why CF remains primary.\\
+1:20--2:50 & A local API image check: detector result, metadata and C2PA status. Explain missing evidence.\\
+2:50--3:40 & Results table, architecture and one limitation or disagreement.\\
+3:40--4:30 & What works now, pending website/hosting and next validation steps.\\
+\bottomrule
+\end{tabularx}
+Show actual recorded outputs or the working local backend. Label planned screens and features as planned. Before submission, add the video URL to the coversheet and confirm that the professor can open every linked artifact.
+\end{document}
+
