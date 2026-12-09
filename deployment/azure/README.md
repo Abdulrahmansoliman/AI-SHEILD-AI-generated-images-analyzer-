@@ -1,5 +1,17 @@
 # AI Shield on Azure
 
+## [Open the live app](https://ai-shield.blacktree-fcd1fcc5.swedencentral.azurecontainerapps.io/)
+
+**Current release: 9 December 2026.** The app now defaults to the improved forensic + semantic pair, with fine-tuned Community Forensics as the other option. It includes readable EXIF information, original metadata fields and the portrait example.
+
+**[Read the current release record](../../docs/CURRENT_RELEASE.md)** for the deployed model versions, current thresholds, checks and image digest.
+
+The serving source and records below are an **earlier snapshot**. Their older custom-model threshold and release digest do not describe the current running app. Rebuilding this snapshot does not reproduce the latest website.
+
+---
+
+## Earlier serving-source snapshot
+
 **[Open the live two-model app](https://ai-shield.blacktree-fcd1fcc5.swedencentral.azurecontainerapps.io)**
 
 This directory preserves the serving source deployed on 7 December 2026. Choose

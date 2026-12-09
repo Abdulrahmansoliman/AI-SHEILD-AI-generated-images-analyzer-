@@ -1,82 +1,91 @@
-# AI Shield: Image Detection and Provenance
+# AI Shield
+
+### [🚀 Open the live app](https://ai-shield.blacktree-fcd1fcc5.swedencentral.azurecontainerapps.io/)
+
+**[Live app](https://ai-shield.blacktree-fcd1fcc5.swedencentral.azurecontainerapps.io/)** · **[Project notes on Notion](https://app.notion.com/p/3d4b28a9701681b08a4ecf17f2c617d5)** · **[Current release](docs/CURRENT_RELEASE.md)**
 
 <p align="center">
   <img src="assets/project/project_header_image.jpg" alt="AI Shield project header" width="760">
 </p>
 
-AI Shield is my Computational Sciences capstone: a practical image-checking product combining machine-learning detection with available metadata and signed provenance. The goal is useful accuracy with manageable additional training and running costs. Reusing pretrained models and combining complementary signals may help, but reduced training needs or generalization to every generator have not been demonstrated.
+AI Shield is my Computational Sciences capstone. I am building a website that helps people check whether an image looks real or AI-generated, then understand the signals behind the result.
 
-**[Open AI Shield — live app](https://ai-shield.blacktree-fcd1fcc5.swedencentral.azurecontainerapps.io)**
+**The app is deployed on Azure with two models.** My custom forensic + semantic model is the first option, and fine-tuned Community Forensics is available for comparison. Deployment is done; I am now working on better data, accuracy and generalization.
 
-Choose between the fine-tuned **Community Forensics** detector and **AI Shield's
-adapted forensic + semantic** pipeline. Upload an image, inspect the score and
-threshold, and download the report. The first request after inactivity or a model
-switch may take longer while the model loads.
+## Try it
 
-## Current Status — December 2026
+1. **[Open AI Shield](https://ai-shield.blacktree-fcd1fcc5.swedencentral.azurecontainerapps.io/).**
+2. Upload an image or click one of the examples.
+3. Choose a detector and click **Analyze image**.
+4. Read the **Real** or **AI-generated** prediction, then scroll down for the model signals and photo information.
+5. Download the report if you want to keep the result.
 
-| Component | Status |
-|---|---|
-| Fine-tuned Community Forensics (CF) | Selected primary detector; checkpoint, preprocessing and validation threshold frozen and verified |
-| Original forensic + semantic pipeline | Fine-tuned, evaluated and available as the second detector on Azure |
-| EXIF / C2PA evidence | Implemented in the separate local backend; not yet integrated into the live Azure page |
-| FastAPI backend | Runs CF and provenance on the same upload; metadata does not change the detector score |
-| Public Hugging Face demo | **Legacy fusion model**, not the current CF/provenance backend |
-| Azure website | **Live:** dark Gradio frontend, animated analysis feedback, two-model selector, model-specific thresholds and downloadable reports |
-| Context checking / short video | Future work |
+The app can go idle to control hosting costs. The first request after inactivity or switching models can take longer.
 
-**Start here:** [Live app](https://ai-shield.blacktree-fcd1fcc5.swedencentral.azurecontainerapps.io) · [Azure deployment](deployment/azure/README.md) · [Evaluation audit](reports/model-evaluation-audit/README.md) · [Backend setup and API](docs/BACKEND.md) · [Provenance module](docs/PROVENANCE.md) · [Product design](https://docs.google.com/document/d/1vCUV068RRmIJ_LnPKz_iY6x_YcW1lcw_Dgsa3YBGGRg/edit).
+## What is finished — 9 December 2026
 
-### Latest Model Comparison
+- **Two deployed detectors:** my improved texture + visual-context model, and fine-tuned Community Forensics.
+- **Clear results:** a model prediction, AI-generation score and the selected detector's decision threshold.
+- **An explanation of my model's signals:** separate texture-analysis and visual-context results below the main score.
+- **Readable photo information:** a short interpretation plus explanations of available camera details, timestamps, exposure settings, editing software and file properties. The original EXIF fields are still available in an expandable section.
+- **A usable web app:** dark interface, selectable examples, model switching without losing the uploaded image, and downloadable reports. The portrait example replaces the older deep-space image.
+- **Verification:** 39 regression tests passed, followed by live checks of both detectors, uploads, switching, thresholds, reports and examples. These check the software; they are not accuracy benchmarks.
 
-Both adaptations used Dataset v1: real photographs from [Open Images V7](https://storage.googleapis.com/openimages/web/download_v7.html) and generated images from [Qwen-Image-Bench](https://huggingface.co/datasets/Qwen/Qwen-Image-Bench). For the original pipeline, 2,990 training images were split into branch training (2,051), calibration (481) and fusion fitting (458), with a separate 640-image validation set. These counts do not imply identical per-model training data or compute.
+Photo metadata is extra context and **does not change the AI score**. Missing EXIF does not mean an image is AI-generated. The result is a model estimate, not proof of origin.
 
-| Detector | Main-test accuracy (640 images) | Held-out-generator-set accuracy (854 images) |
+## Models currently on the website
+
+| Detector | What it does | Default threshold |
+|---|---|---:|
+| **AI Shield · forensic + semantic** — first/default | Combines learned texture patterns with visual context | **40.09%** |
+| **Community Forensics · fine-tuned** | A separately fine-tuned image detector for comparison | **63.40%** |
+
+For reproducibility, the custom model is the saved **forensic C + semantic S2** pair. Those are internal experiment names; the website uses plain labels. Each detector keeps its own preprocessing and saved threshold. Their scores are not averaged together.
+
+I tested the older VAE and face-related branches with the improved pair. The full extra-branch combination did not give a clear overall improvement, so those branches are **not included in the currently deployed custom model**.
+
+## Current results
+
+| Model/version | Main-test accuracy (640 images) | GPT Image 2 holdout accuracy (854 images) |
 |---|---:|---:|
-| Original saved full pipeline | 58.28% | 55.04% |
-| Adapted full pipeline | 82.34% | 83.84% |
-| Fine-tuned Community Forensics | **95.16%** | **96.60%** |
+| Original AI Shield — earlier baseline | 58.28% | 55.04% |
+| Earlier adapted full pipeline | 82.34% | 83.84% |
+| **Current custom AI Shield** | **86.25%** | **86.07%** |
+| **Fine-tuned Community Forensics** | **95.16%** | **96.60%** |
 
-Source: [saved comparison report](https://drive.google.com/file/d/1DQ0WQXJqa-irn8wZ0pbbtfVkcJqs4LMP/view). The held-out generated images are from GPT-Image-2, excluded from this project's adaptation training, but not necessarily from upstream pretraining. These are different evaluation sets from the original Phase 3 results preserved below.
+My current model improves on the earlier adapted full pipeline by **3.91 percentage points** on the main test. Community Forensics still performs better on these saved sets. My model is first in the app because it is the main focus of my project, not because it has the highest measured accuracy.
 
-**Decision:** CF remains primary. Adapting the original pipeline improved its main-test accuracy by 24.06 percentage points, but it still trails CF. Three diagnostic notebooks found no clear overall improvement from simpler fusion variants. Both detectors are now exposed separately on Azure. They retain their own preprocessing and validation-selected thresholds; their scores are not averaged. The [December audit](reports/model-evaluation-audit/README.md) reproduced the saved comparisons and checked live threshold behavior.
+These are saved project evaluations, not a promise of the same accuracy on every upload. GPT Image 2 was excluded from this project's adaptation training, but I cannot infer what was in the pretrained models' original data. The [current release notes](docs/CURRENT_RELEASE.md) distinguish the deployed models from older experiments.
 
-### What Changed Since the Original Pipeline
-
-1. **Adapted CF using transfer learning:** trained its decision head, then its final two transformer blocks while earlier layers stayed frozen.
-2. **Froze and verified CF:** fixed its checkpoint, preprocessing and maximum-F1 threshold at `0.6339887976646423`. Six reference images reproduced their saved predictions. See [detector identity and artifact setup](docs/BACKEND.md#frozen-detector).
-3. **Adapted the original full pipeline:** fine-tuned EfficientNet and the semantic heads/selected final layers, kept VAE and face models frozen, and refitted the 17-feature logistic-regression fusion. Its validation-selected threshold is approximately `0.366`.
-4. **Added recorded provenance:** ExifTool reads available device, software, timestamps and optional GPS; C2PA checks embedded signed credentials, integrity and signer trust. Missing metadata means **unknown**, and editing-software metadata does not prove AI generation.
-5. **Connected CF and evidence through FastAPI:** one uploaded image returns separate detection and provenance fields. The recorded CF/provenance validation run passed 38 tests plus six reference-image checks through the API; these are implementation checks, not accuracy benchmarks.
-
-### Current and Planned Architecture
+## How it works
 
 ```mermaid
 flowchart TD
-    UI[Live Gradio upload and results on Azure] --> WORKER[Selected model worker]
-    WORKER --> CF[Fine-tuned Community Forensics]
-    WORKER --> OWN[Adapted forensic + semantic pipeline]
-    CF --> REPORT[Score, threshold and downloadable report]
-    OWN --> REPORT
-    LOCAL[Separate local FastAPI backend] --> PROV[ExifTool + C2PA]
-    LOCAL --> CF
-    PROV -. future website integration .-> REPORT
-    CTX[Context checks with sources] -. future work .-> REPORT
+    IMAGE[Original uploaded image] --> SELECT[Selected detector]
+    SELECT --> OWN[AI Shield: texture + visual context]
+    SELECT --> CF[Fine-tuned Community Forensics]
+    OWN --> RESULT[Prediction, score and threshold]
+    CF --> RESULT
+    IMAGE --> EXIF[Read available photo metadata]
+    EXIF --> EXPLAIN[Plain-language interpretation + original fields]
+    RESULT --> REPORT[Web result + downloadable report]
+    EXPLAIN --> REPORT
 ```
 
-Only one model worker is loaded at a time. Azure currently allows idle scale-to-zero;
-this is not an always-warm service. See the [release record](deployment/azure/azure-deployment.json)
-for resource settings and immutable deployment/rollback image digests.
+Training runs in Colab. The website loads saved checkpoints for inference. Semantic attention examines relationships within the image; it does not fact-check an event or verify a caption. C2PA verification exists in the separate local backend and is not part of the current website's EXIF panel.
 
-Training remains in Colab; inference loads saved checkpoints on the server. The existing semantic attention model learns visual relationships, **not historical facts or caption truth**. A future context layer may investigate contradictions with sources, but it has not been implemented or shown to improve accuracy. A low detector score or valid provenance does not certify that a depicted event is real.
+## What I am improving next
 
-### Evaluation Limits and Next Steps
+1. **More varied data:** aim for around 5,000 real and 5,000 generated images from different sources. This is the next collection target, not an already completed dataset.
+2. **Better splits:** remove duplicates, keep related images together, and reserve fresh sources or generators for a separate final test.
+3. **Controlled training:** compare against the saved models, limit trainable parameters where needed, and use early stopping when validation performance stops improving.
+4. **Realistic evaluation:** check false positives on real images and test matched JPEG compression and resizing. Extra branches need to earn their added complexity and cost.
 
-- **Check source/format shortcuts:** in the held-out set, real images are JPEG and generated images are PNG. Re-encode both classes consistently, test compression/resizing, and evaluate fresh real-image sources before making broad generalization claims.
-- **Measure deployment efficiency:** recorded warm A100 medians were about 23 ms/image for CF and 183 ms/image for the adapted pipeline. These include decoding/preprocessing but exclude model loading, API and provenance. The adapted semantic path repeats inputs for consistency; host-level latency, memory and cost still need measurement.
-- **Preserve deployment verification:** both detectors are live. Thirteen CPU-reference prediction checks passed; the [saved release records](reports/deployment-validation/README.md) also retain two adapted-model failures against the stricter GPU-score tolerance (maximum difference 0.0017342). These fixture checks do not replace a fresh accuracy evaluation.
-- **Keep result interpretation explicit:** the [updated interface](deployment/azure/README.md#interactive-analysis-flow) shows tiny nonzero scores as `<0.01%`, preserves a custom threshold when clearing or replacing an image, and provides an explicit default-reset action. Switching detectors keeps the image, clears the previous result and selects the new detector's own threshold. The [threshold audit](reports/model-evaluation-audit/README.md) preserves the earlier investigation. Integrating local provenance into the public page remains future work.
-- **Add context checks later:** test false alarms, correctness, latency and cost before using context findings in a detection decision. Short-video support follows the image product.
+**Main data issue:** source and file-format differences can become shortcuts. For example, the held-out set contains real JPEGs and generated PNGs. Fresh-source and matched-format tests are needed before claiming broad generalization.
+
+The current Azure app uses **2 CPU / 4 GiB**, with **zero to one replica**. No extra Azure resources or paid interpretation APIs were added for the latest EXIF update.
+
+**More detail:** [Current release](docs/CURRENT_RELEASE.md) · [Earlier Azure source and setup](deployment/azure/README.md) · [Evaluation audit](reports/model-evaluation-audit/README.md) · [Local backend](docs/BACKEND.md) · [Provenance module](docs/PROVENANCE.md).
 
 ## Original Pipeline — Preserved Project History
 
@@ -102,7 +111,7 @@ This diagram describes the original pipeline. The forensic layer supplies pixel-
 |---|---|
 | **Live Azure app — both fine-tuned detectors** | <https://ai-shield.blacktree-fcd1fcc5.swedencentral.azurecontainerapps.io> |
 | Legacy Hugging Face app — old fusion detector | <https://huggingface.co/spaces/AbdelrahmanSoliman/AI_sheild> |
-| GitHub repository | <https://github.com/Abdulrahmansoliman/AI-SHEILD-MINI-CAPSTONE> |
+| GitHub repository | <https://github.com/Abdulrahmansoliman/AI-SHEILD-AI-generated-images-analyzer-> |
 | Notion — project progress | <https://app.notion.com/p/3d4b28a9701681b08a4ecf17f2c617d5> |
 | Product design — Google Docs | <https://docs.google.com/document/d/1vCUV068RRmIJ_LnPKz_iY6x_YcW1lcw_Dgsa3YBGGRg/edit> |
 | Product design — Overleaf | <https://www.overleaf.com/project/6ae0c29e81776eff66a00ba9> |
@@ -163,7 +172,7 @@ These are the saved Phase 3 test metrics from the original deployment bundle. Pr
 | Phase 1 forensic-only GLM | 0.958 | 0.897 | 0.919 | 0.871 | 0.894 | 0.075 | 0.39 |
 | Final forensic + semantic GLM | **0.982** | **0.941** | **0.943** | **0.939** | **0.941** | **0.049** | 0.42 |
 
-On this original test split, the full fusion outperformed either branch alone. That supports combining these signals for this experiment; it does not establish why every prediction improved or guarantee the same benefit on new distributions. The newer comparison above motivated selecting CF as primary.
+On this original test split, the full fusion outperformed either branch alone. That supports combining these signals for this experiment; it does not establish why every prediction improved or guarantee the same benefit on new distributions. The newer comparison above shows that CF remains the stronger benchmark, while the custom model is the first option in the current app.
 
 ### Fusion Curves
 
@@ -187,7 +196,7 @@ This coefficient plot is why I like the GLM fusion layer. It is not just a black
   <img src="assets/project/readme/runtime_threshold_demo.svg" alt="Runtime threshold slider explanation" width="900">
 </p>
 
-The legacy deployed app includes a threshold slider. Moving it does not retrain or rerun the models. It only changes the cutoff used to convert the score into a Real/Fake label. Its original validation-selected GLM threshold is **42%**; this is different from the adapted pipeline's approximately 36.6% and CF's approximately 63.4%.
+The legacy deployed app includes a threshold slider. Moving it does not retrain or rerun the models. It only changes the cutoff used to convert the score into a Real/Fake label. Its original validation-selected GLM threshold is **42%**; this is different from the earlier adapted pipeline's approximately 36.6%, the current custom model's 40.09%, and CF's 63.40%.
 
 ## Dataset Choices
 
@@ -199,7 +208,7 @@ Using the same dataset also makes the final fusion clean: every row in the fusio
 
 ### OpenForensics
 
-OpenForensics was used for the face-specific branch. This was important because many generated or manipulated images include people, and a general image detector is not always enough for face manipulation. The deployed system uses a face gate so the OpenForensics score is only trusted when a valid face is detected.
+OpenForensics was used for the face-specific branch. This was important because many generated or manipulated images include people, and a general image detector is not always enough for face manipulation. The original system used a face gate so the OpenForensics score was used only when a valid face was detected. This branch is not in the current deployed custom pair.
 
 ## Repository Map
 
@@ -207,7 +216,7 @@ Current additions to the original layout below:
 
 | Path | Purpose |
 |---|---|
-| `deployment/azure/` | Current two-model app, Dockerfile, asset identities and deployment record |
+| `deployment/azure/` | Earlier two-model serving-source snapshot; see `docs/CURRENT_RELEASE.md` for the running release |
 | `deployment/huggingface/` | Redesigned legacy Space frontend and runtime supervision |
 | `reports/model-evaluation-audit/` | Reproducible saved-score comparison and threshold investigation |
 | `reports/deployment-validation/` | CPU/GPU parity records and public release checks |
@@ -329,7 +338,7 @@ The project uses pretrained models where that is the correct engineering choice,
 
 ## Artifact Policy
 
-Large model files and generated bundles should not be casually committed to GitHub. The repository keeps the code, notebooks, report source, and helper scripts. The working demo is hosted on Hugging Face, and the notebooks describe where the Google Drive artifacts are stored during training.
+Large model files and generated bundles should not be casually committed to GitHub. The repository keeps the code, notebooks, report source, and helper scripts. The current demo is hosted on Azure; Hugging Face is a legacy demo. The notebooks describe where the Google Drive artifacts are stored during training.
 
 This matters because the trained checkpoints are large and the notebooks already preserve the training outputs. The repo should stay readable enough for someone to understand the project without downloading hundreds of megabytes first.
 
@@ -342,4 +351,4 @@ This started as a deepfake detector, but the failures of a single classifier mad
 - context signals for whether the content is plausible in the real world
 - provenance signals for metadata and source history
 
-The original forensic/semantic fusion remains preserved here. The project now also includes adapted detectors and a local CF + recorded-provenance backend. The next product steps are robustness evaluation, second-detector integration and a new website/deployment. Context checking remains a future phase.
+The original forensic/semantic fusion remains preserved here. I have now deployed both improved detectors and readable EXIF information on the Azure website. My next focus is more diverse data and stronger evaluation. Claim/caption context checking remains future work.

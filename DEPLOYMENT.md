@@ -2,8 +2,8 @@
 
 **Current public app: [AI Shield on Azure](https://ai-shield.blacktree-fcd1fcc5.swedencentral.azurecontainerapps.io).**
 
-For the deployed two-model Gradio application, use
-[deployment/azure/README.md](deployment/azure/README.md). For the redesigned legacy
+For the current running app, start with the **[9 December release record](docs/CURRENT_RELEASE.md)**.
+The [Azure directory](deployment/azure/README.md) preserves an earlier serving-source snapshot. For the redesigned legacy
 Hugging Face Space, use [deployment/huggingface/README.md](deployment/huggingface/README.md).
 
 The instructions below preserve the original Streamlit deployment workflow and
