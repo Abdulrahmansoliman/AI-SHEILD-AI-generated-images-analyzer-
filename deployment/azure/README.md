@@ -2,17 +2,61 @@
 
 **[Open the live two-model app](https://ai-shield.blacktree-fcd1fcc5.swedencentral.azurecontainerapps.io)**
 
-This directory preserves the serving source deployed on 7 December 2026. Choose
+This directory preserves the serving source deployed on 8 December 2026. Choose
 Community Forensics (fine-tuned) or the adapted forensic + semantic pipeline in
 the upload panel. These are separate detectors; their scores are not averaged.
+
+**Try an example:** select the Portrait or Deep space thumbnail beneath the
+uploader, then select **Analyze image**. Both are bundled public-domain photos;
+predictions are calculated by the selected detector. See [image sources](examples/SOURCES.txt).
 
 | Detector | Model ID | Validation-selected default threshold |
 |---|---|---:|
 | Community Forensics, fine-tuned | `community_forensics` | `0.6339887976646423` |
 | AI Shield forensic + semantic, adapted | `forensic_semantic` | `0.36611184909624206` |
 
-The live app uses Gradio. The EXIF/C2PA FastAPI backend elsewhere in this
-repository is a separate local workflow and is not integrated into this page.
+The live app uses Gradio. Photo information reuses the local provenance module's
+EXIF/XMP extraction only. The FastAPI workflow and C2PA verification remain separate.
+
+## Photo information
+
+The expandable section below a successful detection result shows recorded
+camera/device, lens, capture date and software fields. Technical photo tags are
+behind **View details**. GPS, serial numbers, filesystem paths and arbitrary
+metadata histories are excluded from both the page and downloaded JSON report.
+Recorded fields can be changed or removed; absent EXIF and software names do not
+establish AI generation. Metadata never enters detector inference or scoring.
+
+`photo_information.py` calls `src.ai_shield_provenance.extract_metadata` on the
+original Gradio upload path before PIL validation or model prediction. The existing
+`original_upload` preprocessing override returns the uploaded file unchanged;
+HTTP/browser checks compare its SHA-256 with the detector and metadata reports.
+ExifTool is installed in both Docker build paths and has a five-second timeout.
+Errors are represented as unavailable information and do not block prediction.
+No C2PA call or SDK dependency was added.
+
+Metadata is cached per browser session and original content hash. Detector changes
+reuse it; image input events (including re-uploading the same path), examples and
+clearing discard it. Revision checks prevent in-flight extraction or inference
+from republishing obsolete data. Report staging directories are removed immediately;
+Gradio retains ownership of uploads/download copies with the existing hourly cleanup.
+The upload limit remains 20 MB.
+
+The photo release extends the verified live `ui-v3.2` image, whose serving files
+were matched byte-for-byte to the `website-examples` working copy before editing.
+The older Git snapshot did not yet include that release's example buttons.
+The release keeps all model assets, inference files and model configuration intact.
+
+Run the metadata checks in the built container (ExifTool required):
+
+```sh
+python -m unittest discover -s tests -p 'test_*.py' -v
+python tests/verify_photo_http.py http://127.0.0.1:7860 path/to/fixtures results.json
+```
+
+The HTTP fixtures directory contains `camera.jpg` (camera fields, `Software=Photo
+editor`, `XMP:CreatorTool=XMP editor`) and `plain.jpg` without camera/editing tags.
+Compare the returned report records with the same files on the previous release.
 
 ## Restore the model assets
 
@@ -99,6 +143,6 @@ python tests/verify_ui_http.py http://127.0.0.1:7861 path/to/fixture.jpg ui-chec
 ```
 
 For a UI-only release, `Dockerfile.ui` extends the exact previous production
-image, copies only the four UI/state files and verifies the unchanged assets.
+image, copies the four UI/state files and example images, and verifies the unchanged model assets.
 It requires access to the project's private Azure registry; the regular
 `Dockerfile` remains the route for a complete build from restored assets.

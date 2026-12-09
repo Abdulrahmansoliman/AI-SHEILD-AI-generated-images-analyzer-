@@ -1,5 +1,9 @@
 # UI-only release: retain the exact dependencies and frozen model assets.
-FROM aishield682eef22.azurecr.io/ai-shield@sha256:a99a903a1b8e33e6235177c40d0ae8b48abac7cfaa1304ae94fa01b67d07ac6a
-COPY --chown=shield:shield app.py ui.py styles.css workspace_state.py /app/
-COPY --chown=shield:shield examples/ /app/examples/
+FROM aishield682eef22.azurecr.io/ai-shield@sha256:14cb0464f7feceafa135364580e44b87d13d9483d84f10a3fb9fbfdcccc4da44
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends libimage-exiftool-perl \
+    && rm -rf /var/lib/apt/lists/*
+COPY --chown=shield:shield app.py styles.css workspace_state.py photo_information.py /app/
+COPY --chown=shield:shield src/ai_shield_provenance.py /app/src/ai_shield_provenance.py
+USER shield
 RUN python verify_assets.py

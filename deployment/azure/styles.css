@@ -180,3 +180,16 @@ body{margin:0;background:var(--shield-canvas);color:var(--shield-ink)}
   .scan-beam { transform:translateY(65%); }
   #analyze-button:active:not(:disabled),#clear-button:active:not(:disabled) { transform:none; }
 }
+/* Display-only recorded photo fields, using the existing dark panel palette. */
+#photo-information { padding: 0; min-height: 0; border: 0; background: transparent; }
+.photo-information { border: 1px solid #293549; border-radius: 12px; background: #111823; color: #ecf2fc; padding: 0 16px; }
+.photo-information summary { cursor: pointer; min-height: 44px; padding: 12px 0; font-size: 14px; font-weight: 600; }
+.photo-information summary:focus-visible { outline: 2px solid #89b4ff; outline-offset: 3px; border-radius: 4px; }
+.photo-information p { font-size: 13px; line-height: 1.6; margin: 0 0 14px; color: #c3cedf; }
+.photo-information dl { margin: 0 0 12px; }
+.photo-information dl > div { margin: 0 0 10px; }
+.photo-information dt { color: #aebed4; font-size: 12px; line-height: 1.5; }
+.photo-information dd { margin: 2px 0 0; color: #ecf2fc; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.photo-information .photo-note { border-top: 1px solid #293549; padding-top: 12px; }
+.photo-details { border-top: 1px solid #293549; }
+.photo-details dt { overflow-wrap: anywhere; }

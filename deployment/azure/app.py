@@ -9,6 +9,7 @@ from pathlib import Path
 import tempfile
 from model_catalog import MODELS, DEFAULT_MODEL, model_info
 from workspace_state import WorkspaceState
+from photo_information import read_photo, photo_html
 
 import gradio as gr
 import pandas as pd
@@ -115,7 +116,7 @@ def update_threshold(result, decision_threshold):
     return summary_html(result, decision_threshold), final_frame(result, decision_threshold)
 
 
-def report_data(result, threshold):
+def report_data(result, threshold, photo=None):
     validate_result(result)
     threshold = valid_threshold(threshold)
     return {
@@ -129,17 +130,18 @@ def report_data(result, threshold):
                      for key, branch in result.branches.items()},
         "features": feature_frame(result).to_dict(orient="records"),
         "note": "Research estimate, not proof of image origin. Branch scores represent different kinds of evidence.",
+        "photo_information": photo,
     }
 
 
-def build_details(result, threshold):
+def build_details(result, threshold, photo=None):
     if result is None:
         return EMPTY_EVIDENCE, gr.update(value=None, interactive=False)
     # Gradio owns the downloadable copy and expires it with delete_cache.
     # Remove our staging directory immediately, including on serialization errors.
     with tempfile.TemporaryDirectory(prefix="ai-shield-report-") as folder:
         path = Path(folder) / "ai-shield-report.json"
-        path.write_text(json.dumps(report_data(result, threshold), indent=2, allow_nan=False), encoding="utf-8")
+        path.write_text(json.dumps(report_data(result, threshold, photo), indent=2, allow_nan=False), encoding="utf-8")
         cached_path = download_report.move_resource_to_block_cache(str(path))
     return evidence_html(result), gr.update(value=cached_path, interactive=True)
 
@@ -167,14 +169,14 @@ def controls(busy=False):
 
 
 def cleared_report(html):
-    return {result_html: html, evidence_output: EMPTY_EVIDENCE,
+    return {result_html: html, evidence_output: EMPTY_EVIDENCE, photo_output: "",
             download_report: gr.update(value=None, interactive=False),
             **{table: pd.DataFrame() for table in
                (final_score_output, branch_output, feature_output, metrics_output)}}
 
 
 def image_changed(image, model_id, workspace):
-    workspace.invalidate(image, model_id)
+    workspace.invalidate(image, model_id, clear_photo=True)
     return {**cleared_report(ready_html(image)), **controls()}
 
 
@@ -186,7 +188,8 @@ def choose_example(path, model_id, workspace):
 
 def model_changed(model_id, image, workspace):
     info = model_info(model_id)
-    return {**image_changed(image, model_id, workspace),
+    workspace.invalidate(image, model_id)
+    return {**cleared_report(ready_html(image)), **controls(),
             threshold_slider: gr.update(value=info['threshold'], interactive=True,
                 info=f"Model default: {info['threshold']:.6f}. Changing it updates the decision without rerunning the model."),
             model_description: info['description']}
@@ -203,7 +206,7 @@ def threshold_changed(threshold, model_id, image, workspace):
         return {result_html: gr.skip()}
     try:
         threshold = valid_threshold(threshold)
-        evidence, download = build_details(result, threshold)
+        evidence, download = build_details(result, threshold, workspace.current_photo(revision))
         updates = {result_html: summary_html(result, threshold), final_score_output: final_frame(result, threshold),
                    evidence_output: evidence, download_report: download}
     except Exception:
@@ -235,6 +238,11 @@ def analyze_ui(image, threshold, model_id, workspace):
         info = model_info(model_id)
         threshold = valid_threshold(threshold)
         yield {**cleared_report(loading_html(info['name'])), **controls(busy=True)}
+        # Read original bytes before PIL or either detector touches the image.
+        photo = read_photo(image, workspace, revision)
+        if not workspace.is_current(revision):
+            yield {result_html: gr.skip()}
+            return
         # Original bytes, orientation and model preprocessing are unchanged.
         with Image.open(image) as uploaded:
             uploaded.verify()
@@ -242,8 +250,9 @@ def analyze_ui(image, threshold, model_id, workspace):
         if not workspace.is_current(revision):
             yield {result_html: gr.skip()}
             return
-        evidence, download = build_details(result, threshold)
+        evidence, download = build_details(result, threshold, photo)
         updates = {result_html: html, evidence_output: evidence, download_report: download,
+                   photo_output: photo_html(photo) if result is not None else "",
                    final_score_output: final, branch_output: branches, feature_output: features,
                    metrics_output: metrics, **controls()}
         if workspace.commit(revision, result):
@@ -299,6 +308,7 @@ with gr.Blocks(css=CSS, theme=theme, title="AI Shield · See what the eye misses
             gr.HTML(f'<div class="upload-footnote">{icon("info", 14)}<span>The first analysis after selecting a detector may take longer while it loads.</span></div>')
         with gr.Column(scale=5, min_width=300, elem_id="report-panel"):
             result_html = gr.HTML(EMPTY_REPORT, elem_id="result-container")
+            photo_output = gr.HTML("", elem_id="photo-information")
             download_report = gr.DownloadButton("Download report", interactive=False, elem_id="download-report")
 
     with gr.Accordion("Analysis settings", open=False, elem_id="analysis-settings"):
@@ -328,6 +338,7 @@ with gr.Blocks(css=CSS, theme=theme, title="AI Shield · See what the eye misses
     ui_outputs = [result_html, evidence_output, download_report, final_score_output, branch_output,
                   feature_output, metrics_output, image_input, run_button, clear_button,
                   threshold_slider, model_choice, reset_threshold, model_description, *example_buttons]
+    ui_outputs.append(photo_output)
     # UI events return all affected components together. No later callback can
     # reattach an old report after the user changes images or detectors.
     ui_event = run_button.click(analyze_ui, inputs=[image_input, threshold_slider, model_choice, workspace_state],
