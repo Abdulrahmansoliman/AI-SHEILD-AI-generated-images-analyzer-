@@ -1,4 +1,5 @@
 # UI-only release: retain the exact dependencies and frozen model assets.
-FROM aishield682eef22.azurecr.io/ai-shield@sha256:7239dae9df42a5063ab5cb79e9192bbaca6b8709f9e101e4ff1449ae8177943a
+FROM aishield682eef22.azurecr.io/ai-shield@sha256:a99a903a1b8e33e6235177c40d0ae8b48abac7cfaa1304ae94fa01b67d07ac6a
 COPY --chown=shield:shield app.py ui.py styles.css workspace_state.py /app/
+COPY --chown=shield:shield examples/ /app/examples/
 RUN python verify_assets.py

@@ -2,6 +2,7 @@
 
 Usage: python verify_ui_http.py URL FIXTURE_IMAGE OUTPUT_JSON
 """
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -93,6 +94,8 @@ assert first is not None, 'No loading frame was streamed'
 assert 'aria-busy="true"' in value(first, 'result-container')
 assert first[ids['analyze-button']]['interactive'] is False
 assert value(first, 'download-report') is None
+assert first[ids['example-portrait']]['interactive'] is False
+assert first[ids['example-space']]['interactive'] is False
 assert done[ids['analyze-button']]['interactive'] is True
 assert 'complete-report' in value(done, 'result-container')
 initial = report(done)
@@ -125,6 +128,27 @@ assert value(switched, 'threshold-slider') == .6339887976646423
 first, done = analyze(file, .6339887976646423, 'community_forensics')
 assert report(done)['ai_score'] == initial['ai_score']
 checks.append({'check': 'switch_back_reproducible', 'passed': True})
+
+for example in ('example-portrait', 'example-space'):
+    selected = sync(example, 'click', ['community_forensics', None])
+    assert value(selected, 'download-report') is None
+    assert 'Ready to analyze' in value(selected, 'result-container')
+    sample = value(selected, 'image-upload')
+    with urllib.request.urlopen(sample['url'], timeout=30) as response:
+        sample_bytes = response.read()
+        assert response.status == 200 and len(sample_bytes) > 10000
+    filename = 'astronaut.png' if example == 'example-portrait' else 'hubble_deep_field.jpg'
+    expected_hash = hashlib.sha256((Path(__file__).resolve().parents[1] / 'examples' / filename).read_bytes()).hexdigest()
+    assert hashlib.sha256(sample_bytes).hexdigest() == expected_hash, 'Example bytes changed'
+    assert 'value' not in selected[ids['threshold-slider']]
+    checks.append({'check': example + '_served_and_clears_previous_result', 'passed': True})
+    if example == 'example-portrait':
+        _, example_done = analyze(sample, .6339887976646423, 'community_forensics')
+        example_report = report(example_done)
+        assert example_report['upload_sha256'] == expected_hash
+        assert example_report['model_id'] == 'community_forensics'
+        assert example_report['decision_threshold'] == .6339887976646423
+        checks.append({'check': 'example_uses_real_analysis_and_original_bytes', 'passed': True})
 
 result = {'url': url, 'passed': True, 'checks': checks}
 Path(output).write_text(json.dumps(result, indent=2))

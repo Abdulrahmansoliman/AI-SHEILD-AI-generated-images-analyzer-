@@ -1,0 +1,11 @@
+Public-domain example images distributed with AI Shield.
+Downloaded without modification from scikit-image v0.24.0:
+https://raw.githubusercontent.com/scikit-image/scikit-image/v0.24.0/skimage/data/astronaut.png
+https://raw.githubusercontent.com/scikit-image/scikit-image/v0.24.0/skimage/data/hubble_deep_field.jpg
+
+Astronaut: NASA photograph of Eileen Collins. Public domain, no known copyright restrictions.
+Hubble eXtreme Deep Field: NASA / ESA. Public domain according to scikit-image's data documentation.
+Source and usage descriptions: https://scikit-image.org/docs/stable/api/skimage.data.html
+
+Examples are ordinary inputs to the selected detector. Results are computed on demand;
+no predictions are prefilled and the images are not an accuracy benchmark.

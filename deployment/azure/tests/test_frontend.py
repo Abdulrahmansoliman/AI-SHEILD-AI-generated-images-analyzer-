@@ -208,6 +208,35 @@ class FrontendChecks(unittest.TestCase):
         deps = app.demo.config['dependencies']
         self.assertTrue(any(dep['api_name'] == 'predict' and len(dep['inputs']) == 3 for dep in deps))
 
+    def test_example_replaces_image_clears_report_and_preserves_threshold(self):
+        self.complete(.9)
+        path = str(app.SPACE_DIR / 'examples' / 'astronaut.png')
+        selected = app.choose_example(path, app.DEFAULT_MODEL, self.workspace)
+        self.assertEqual(selected[app.image_input]['value'], path)
+        self.assertEqual(self.workspace.image, path)
+        self.assertIsNone(self.workspace.result)
+        self.assertIsNone(selected[app.download_report]['value'])
+        self.assertEqual(selected[app.evidence_output], ui.EMPTY_EVIDENCE)
+        self.assertNotIn('value', selected[app.threshold_slider])
+        self.assertIn('Ready to analyze', selected[app.result_html])
+
+    def test_example_buttons_lock_during_inference_and_unlock_on_completion(self):
+        with self.fake_engine():
+            flow = app.analyze_ui(self.image, .6, app.DEFAULT_MODEL, self.workspace)
+            busy = next(flow)
+            done = next(flow)
+        for button in app.example_buttons:
+            self.assertFalse(busy[button]['interactive'])
+            self.assertTrue(done[button]['interactive'])
+
+    def test_example_selection_invalidates_an_older_inflight_result(self):
+        path = str(app.SPACE_DIR / 'examples' / 'hubble_deep_field.jpg')
+        with self.fake_engine(action=lambda: app.choose_example(path, app.DEFAULT_MODEL, self.workspace)):
+            states = list(app.analyze_ui(self.image, .6, app.DEFAULT_MODEL, self.workspace))
+        self.assertEqual(states[-1], {app.result_html: app.gr.skip()})
+        self.assertEqual(self.workspace.image, path)
+        self.assertIsNone(self.workspace.result)
+
     def test_empty_analysis_recovers_and_report_download_is_served(self):
         done = list(app.analyze_ui(None, .6, app.DEFAULT_MODEL, self.workspace))[-1]
         self.assertIn('Choose an image first', done[app.result_html])

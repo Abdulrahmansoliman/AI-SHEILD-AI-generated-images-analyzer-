@@ -1,5 +1,17 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;550;600;650;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
+/* Small image shortcuts; retain the existing page's layout and visual system. */
+.example-heading{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin:6px 0 10px;font-size:12px;line-height:1.6;color:var(--shield-muted)}
+.example-heading>span:first-child{color:var(--shield-ink);font-weight:550}
+#example-images{gap:12px!important;margin:0 0 18px!important;flex-wrap:wrap!important}
+#example-images .example-image-button{display:flex!important;flex-direction:column;justify-content:flex-start;gap:7px!important;width:112px!important;min-width:112px!important;max-width:112px!important;height:104px!important;padding:5px 5px 8px!important;border:1px solid var(--shield-line)!important;border-radius:10px!important;background:var(--shield-raised)!important;color:var(--shield-ink)!important;font-size:12px!important;line-height:18px!important;box-shadow:none!important;transition:border-color .15s,background .15s}
+#example-images .example-image-button img{display:block;width:100%!important;height:64px!important;object-fit:cover!important;border-radius:6px!important;margin:0!important}
+#example-images #example-portrait img{object-position:center 25%!important}
+#example-images .example-image-button:hover:not(:disabled){border-color:var(--shield-blue)!important;background:#233451!important}
+#example-images .example-image-button:disabled{opacity:.45;cursor:wait}
+#example-images .example-image-button:focus-visible{outline:2px solid var(--shield-blue)!important;outline-offset:3px!important}
+@media(prefers-reduced-motion:reduce){#example-images .example-image-button{transition:none!important}}
+
 /* Keep both operating-system themes on the same deliberate dark palette. */
 :root,.dark,.gradio-container,.gradio-container.dark {
  --shield-canvas:#080c13;--shield-paper:#111823;--shield-raised:#192231;

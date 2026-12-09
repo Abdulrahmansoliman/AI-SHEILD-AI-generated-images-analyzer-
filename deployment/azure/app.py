@@ -161,7 +161,7 @@ def original_upload(data):
 
 def controls(busy=False):
     updates = {component: gr.update(interactive=not busy) for component in
-               (image_input, clear_button, threshold_slider, model_choice, reset_threshold)}
+               (image_input, clear_button, threshold_slider, model_choice, reset_threshold, *example_buttons)}
     updates[run_button] = gr.update(interactive=not busy, value="Analyzing image…" if busy else "Analyze image")
     return updates
 
@@ -176,6 +176,12 @@ def cleared_report(html):
 def image_changed(image, model_id, workspace):
     workspace.invalidate(image, model_id)
     return {**cleared_report(ready_html(image)), **controls()}
+
+
+def choose_example(path, model_id, workspace):
+    # Use the original bundled image, with the same invalidation as an upload.
+    # Selection never runs inference or resets a user's chosen threshold.
+    return {**image_changed(path, model_id, workspace), image_input: gr.update(value=path, interactive=True)}
 
 
 def model_changed(model_id, image, workspace):
@@ -277,6 +283,16 @@ with gr.Blocks(css=CSS, theme=theme, title="AI Shield · See what the eye misses
                                    height=290, format="png", elem_id="image-upload", show_download_button=False)
             image_input.preprocess = original_upload
             gr.HTML('<div class="upload-hint"><span>Drop an image or click to browse</span><span>JPG, PNG, WebP</span></div>')
+            gr.HTML('<div class="example-heading"><span>Try an example</span><span>Choose an image, then analyze it.</span></div>')
+            example_specs = [
+                ("Portrait", "astronaut.png", "example-portrait"),
+                ("Deep space", "hubble_deep_field.jpg", "example-space"),
+            ]
+            example_buttons = []
+            with gr.Row(elem_id="example-images"):
+                for label, filename, element_id in example_specs:
+                    example_buttons.append(gr.Button(label, icon=str(SPACE_DIR / "examples" / filename),
+                        elem_id=element_id, elem_classes=["example-image-button"], scale=0, min_width=112))
             with gr.Row(elem_id="action-row"):
                 run_button = gr.Button("Analyze image", variant="primary", size="lg", elem_id="analyze-button", scale=5)
                 clear_button = gr.Button("Clear", size="lg", elem_id="clear-button", scale=1, min_width=74)
@@ -311,7 +327,7 @@ with gr.Blocks(css=CSS, theme=theme, title="AI Shield · See what the eye misses
 
     ui_outputs = [result_html, evidence_output, download_report, final_score_output, branch_output,
                   feature_output, metrics_output, image_input, run_button, clear_button,
-                  threshold_slider, model_choice, reset_threshold, model_description]
+                  threshold_slider, model_choice, reset_threshold, model_description, *example_buttons]
     # UI events return all affected components together. No later callback can
     # reattach an old report after the user changes images or detectors.
     ui_event = run_button.click(analyze_ui, inputs=[image_input, threshold_slider, model_choice, workspace_state],
@@ -328,6 +344,11 @@ with gr.Blocks(css=CSS, theme=theme, title="AI Shield · See what the eye misses
         queue=False, show_progress="hidden", api_name=False)
     reset_threshold.click(reset_model_threshold, inputs=[model_choice, image_input, workspace_state],
         outputs=ui_outputs, show_progress="hidden", api_name=False)
+    for example_button, (_, filename, _) in zip(example_buttons, example_specs):
+        def select_example(model_id, workspace, path=str(SPACE_DIR / "examples" / filename)):
+            return choose_example(path, model_id, workspace)
+        example_button.click(select_example, inputs=[model_choice, workspace_state], outputs=ui_outputs,
+            queue=False, show_progress="hidden", api_name=False)
 
     # Keep the existing public API shape, without re-encoding a hidden image on
     # every browser analysis. Its state is separate from the interactive flow.
