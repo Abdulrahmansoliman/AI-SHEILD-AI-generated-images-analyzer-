@@ -1,0 +1,26 @@
+{
+  "community_forensics/camera.jpg": {
+    "score_before": 0.0007009395048953593,
+    "score_after": 0.0007009395048953593,
+    "absolute_difference": 0.0,
+    "entire_detection_report_identical": true
+  },
+  "community_forensics/plain.jpg": {
+    "score_before": 0.0004591511678881943,
+    "score_after": 0.0004591511678881943,
+    "absolute_difference": 0.0,
+    "entire_detection_report_identical": true
+  },
+  "forensic_semantic/camera.jpg": {
+    "score_before": 0.3550532881279772,
+    "score_after": 0.3550532881279772,
+    "absolute_difference": 0.0,
+    "entire_detection_report_identical": true
+  },
+  "forensic_semantic/plain.jpg": {
+    "score_before": 0.38776426683130766,
+    "score_after": 0.38776426683130766,
+    "absolute_difference": 0.0,
+    "entire_detection_report_identical": true
+  }
+}

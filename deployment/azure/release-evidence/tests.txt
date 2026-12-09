@@ -1,0 +1,39 @@
+test_analysis_clears_old_report_before_work_and_finishes_atomically (test_frontend.FrontendChecks.test_analysis_clears_old_report_before_work_and_finishes_atomically) ... ok
+test_api_contract_and_original_file_bytes_preserved (test_frontend.FrontendChecks.test_api_contract_and_original_file_bytes_preserved) ... ok
+test_bad_threshold_is_rejected_consistently (test_frontend.FrontendChecks.test_bad_threshold_is_rejected_consistently) ... ok
+test_clear_and_replacement_do_not_reset_custom_threshold (test_frontend.FrontendChecks.test_clear_and_replacement_do_not_reset_custom_threshold) ... ok
+test_empty_analysis_recovers_and_report_download_is_served (test_frontend.FrontendChecks.test_empty_analysis_recovers_and_report_download_is_served) ... /usr/local/lib/python3.11/site-packages/starlette/testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+  _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+ok
+test_example_buttons_lock_during_inference_and_unlock_on_completion (test_frontend.FrontendChecks.test_example_buttons_lock_during_inference_and_unlock_on_completion) ... ok
+test_example_replaces_image_clears_report_and_preserves_threshold (test_frontend.FrontendChecks.test_example_replaces_image_clears_report_and_preserves_threshold) ... ok
+test_example_selection_invalidates_an_older_inflight_result (test_frontend.FrontendChecks.test_example_selection_invalidates_an_older_inflight_result) ... ok
+test_invalid_or_wrong_model_scores_never_display_success (test_frontend.FrontendChecks.test_invalid_or_wrong_model_scores_never_display_success) ... ok
+test_model_switch_preserves_upload_and_clears_all_old_results (test_frontend.FrontendChecks.test_model_switch_preserves_upload_and_clears_all_old_results) ... ok
+test_obsolete_inference_cannot_restore_previous_model_result (test_frontend.FrontendChecks.test_obsolete_inference_cannot_restore_previous_model_result) ... ok
+test_obsolete_inference_cannot_restore_removed_image (test_frontend.FrontendChecks.test_obsolete_inference_cannot_restore_removed_image) ... ok
+test_old_threshold_callback_cannot_reattach_previous_model_report (test_frontend.FrontendChecks.test_old_threshold_callback_cannot_reattach_previous_model_report) ... ok
+test_report_write_failure_does_not_leave_controls_locked_or_stale_download (test_frontend.FrontendChecks.test_report_write_failure_does_not_leave_controls_locked_or_stale_download) ... ok
+test_reset_restores_only_selected_models_default (test_frontend.FrontendChecks.test_reset_restores_only_selected_models_default) ... ok
+test_sessions_have_independent_results_and_locks (test_frontend.FrontendChecks.test_sessions_have_independent_results_and_locks) ... ok
+test_small_scores_and_precise_model_thresholds_are_visible (test_frontend.FrontendChecks.test_small_scores_and_precise_model_thresholds_are_visible) ... ok
+test_threshold_updates_report_and_decision_without_inference (test_frontend.FrontendChecks.test_threshold_updates_report_and_decision_without_inference) ... ok
+test_unreadable_upload_clears_old_result_and_recovers_controls (test_frontend.FrontendChecks.test_unreadable_upload_clears_old_result_and_recovers_controls) ... ok
+test_worker_timeout_allows_retry_and_disables_download (test_frontend.FrontendChecks.test_worker_timeout_allows_retry_and_disables_download) ... ok
+test_actual_subprocess_timeout_and_missing_executable (test_photo_information.PhotoChecks.test_actual_subprocess_timeout_and_missing_executable) ... ok
+test_cache_survives_detector_and_threshold_changes (test_photo_information.PhotoChecks.test_cache_survives_detector_and_threshold_changes) ... ok
+test_changed_bytes_at_same_path_are_not_reused (test_photo_information.PhotoChecks.test_changed_bytes_at_same_path_are_not_reused) ... ok
+test_extraction_precedes_inference_and_never_calls_c2pa (test_photo_information.PhotoChecks.test_extraction_precedes_inference_and_never_calls_c2pa) ... ok
+test_failure_does_not_change_successful_prediction (test_photo_information.PhotoChecks.test_failure_does_not_change_successful_prediction) ... ok
+test_metadata_free_image_exact_message (test_photo_information.PhotoChecks.test_metadata_free_image_exact_message) ... ok
+test_real_exif_xmp_and_report_download_without_gps (test_photo_information.PhotoChecks.test_real_exif_xmp_and_report_download_without_gps) ... ok
+test_real_extractor_timeout_and_invalid_json (test_photo_information.PhotoChecks.test_real_extractor_timeout_and_invalid_json) ... ok
+test_replace_clear_and_session_isolation (test_photo_information.PhotoChecks.test_replace_clear_and_session_isolation) ... ok
+test_report_staging_files_are_cleaned_up (test_photo_information.PhotoChecks.test_report_staging_files_are_cleaned_up) ... ok
+test_stale_extraction_cannot_publish_or_cache (test_photo_information.PhotoChecks.test_stale_extraction_cannot_publish_or_cache) ... ok
+test_untrusted_fields_escaped_and_bounded (test_photo_information.PhotoChecks.test_untrusted_fields_escaped_and_bounded) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 14.320s
+
+OK

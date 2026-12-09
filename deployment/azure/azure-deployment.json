@@ -1,12 +1,16 @@
 {
   "application": "AI Shield",
-  "verified_at": "2026-12-07",
+  "release": "photo-info-20261209",
+  "verified_at": "2026-12-09",
   "url": "https://ai-shield.blacktree-fcd1fcc5.swedencentral.azurecontainerapps.io",
   "resource_group": "ai-shield-rg",
   "container_app": "ai-shield",
   "region": "swedencentral",
-  "image": "aishield682eef22.azurecr.io/ai-shield@sha256:a99a903a1b8e33e6235177c40d0ae8b48abac7cfaa1304ae94fa01b67d07ac6a",
-  "rollback_image": "aishield682eef22.azurecr.io/ai-shield@sha256:7239dae9df42a5063ab5cb79e9192bbaca6b8709f9e101e4ff1449ae8177943a",
+  "image": "aishield682eef22.azurecr.io/ai-shield@sha256:fe62646762c95c0e0c6ed66f579bc8aff3d62eaffb7c28ba538919c9dffc3def",
+  "rollback_image": "aishield682eef22.azurecr.io/ai-shield@sha256:14cb0464f7feceafa135364580e44b87d13d9483d84f10a3fb9fbfdcccc4da44",
+  "source_branch": "codex/photo-information",
+  "implementation_commit": "7b56068008fb58046460829d14e9ac94a7147cdc",
+  "live_baseline_commit": "02b9c7f",
   "models": [
     {
       "id": "community_forensics",
@@ -29,7 +33,7 @@
   },
   "health": [
     {
-      "name": "ai-shield--latest-b0519abd-2654-4e9c-a049-9eb4e63ef254",
+      "name": "ai-shield--latest-ab820679-82d7-4db5-b13f-01ea5fa4a506",
       "containers": [
         {
           "name": "ai-shield",
@@ -40,42 +44,83 @@
       ]
     }
   ],
-  "validation": {
-    "asset_hashes_verified": true,
-    "public_cpu_prediction_checks": 13,
-    "public_cpu_prediction_checks_passed": true,
-    "max_cpu_reference_difference": 0.0,
-    "public_selector_rendered": true,
-    "gpu_numerics_note": "All reference classifications matched. Adapted CPU/GPU probabilities differed by up to 0.0017342 due to semantic ViT TF32 versus FP32 arithmetic. Production uses ordinary CPU FP32. See numerical-validation.json and DEPLOYMENT.txt.",
-    "records_directory": "../../reports/deployment-validation",
-    "frontend_regression_tests_passed": 17,
-    "public_ui_session_queue_and_download_checks_passed": true,
-    "local_real_detector_switching_checks_passed": true,
-    "browser_upload_and_switch_checks_passed": true,
-    "browser_widths_reviewed": [
-      573,
-      1280
-    ],
-    "animation_streaming_verified": true,
-    "reduced_motion_css_present": true,
-    "upload_limit": "20mb",
-    "ui_release_records": [
-      "ui-v3-cpu-parity.json",
-      "ui-v3-public-lifecycle.json",
-      "ui-v3-local-lifecycle.json"
-    ],
-    "original_model_release_staging_full_browser_flow_passed": true,
-    "original_model_release_dark_theme_and_mobile_layout_passed": true,
-    "original_model_release_downloaded_reports_and_original_upload_hashes_verified": true
-  },
-  "temporary_test_app_cleanup": "ai-shield-model-check deleted; only production ai-shield remains in the resource group",
-  "release": "ui-v3.1",
   "source_sha256": {
-    "app.py": "b79f00295a00e57c67bc6af8aef322142d6127fa0c407f693f72bad3768be38e",
+    "app.py": "4edfc992702e171b90220a7636c53070ce3db70b61725aae0a3ea2ab58d55a3b",
+    "photo_information.py": "63bb6862fc113b1e68b6fae28a52648c435738fa97c746792e85d161cc883216",
+    "workspace_state.py": "e911a0182fe7f7ac39f5035053c2b2a77bf7671ed9cda056c97134e36f0b5caf",
+    "styles.css": "1a72d19999491271d6b2c7965ccc3f0052a67eaaac13af56bdf7e5c1283007ce",
+    "src/ai_shield_provenance.py": "adfcd6c84f8c75f9236088287adacaf081851a8bf202274a9061e29075ce7820",
     "ui.py": "7f7bcbfbfbe5ea8b082878f5e79da099e7aedc3d8bfb7fe8dee1c9183dfb8093",
-    "styles.css": "521302c8e3e61114740e800812b1d5546b9693b94b3357573d5e14891e31cca5",
-    "workspace_state.py": "0ce3f5681b0781931d6b9183fa9f907d66c63ead4ee48f127d2d4d4333b8ceab",
     "model_catalog.py": "0a00bf0956dede29a48fc3014042abcd49f8b533af73b7f5d9c4920b674a20c3",
-    "inference_runtime.py": "8f3cb0b840124c5e6ddaaf6a036719a574e282a65b878b6ce9f36b5b71866e6c"
-  }
+    "inference_runtime.py": "8f3cb0b840124c5e6ddaaf6a036719a574e282a65b878b6ce9f36b5b71866e6c",
+    "inference_worker.py": "3ba3927b58304a34ce4e5749f3429e3577a28e61960cdc89a846bcf6be69cf2e",
+    "two_model_inference.py": "15a0f98671692963b97d0bb36bb10dbfc895d060694aeb3dc6f55402c902d856",
+    "Dockerfile": "d9765ec5c22beeb7b8965c9fb96e37e1b414c40df2d8cc2eccd6b16f55e18cc6",
+    "Dockerfile.ui": "231ea5b7763abbadf74f2d758304cd4497562e1ffae48b33ff922e1e57d59b26",
+    ".dockerignore": "7f32a0bdb567e669d560740e66d0c583d536c51d025b9f009b23cd0e8b05d36e",
+    "tests/test_photo_information.py": "462f3163245572c68e6bd02251c3918a65e1518864b7e67adf75fabc5e98d092",
+    "tests/verify_photo_http.py": "cfb7580535f286ae2bca8359571bc97cb3d57b2e33e938c0e235e0b60981f254"
+  },
+  "validation": {
+    "unit_and_integration_tests_passed": 32,
+    "frozen_artifact_hashes_verified": 11,
+    "metadata_present_and_absent": true,
+    "real_timeout_and_extraction_failures": true,
+    "detector_switch_metadata_reuse": true,
+    "image_replacement_clear_and_stale_results": true,
+    "original_upload_hashes_preserved": true,
+    "downloaded_reports_verified_over_http": true,
+    "temporary_report_staging_cleanup": true,
+    "escaped_metadata_and_gps_exclusion": true,
+    "c2pa_not_called": true,
+    "browser_upload_result_and_disclosure_reviewed": true,
+    "browser_download_event_capture": "Timed out in the in-app browser; real HTTP downloads passed.",
+    "azure_detection_report_parity": {
+      "community_forensics/camera.jpg": {
+        "score_before": 0.0007009395048953593,
+        "score_after": 0.0007009395048953593,
+        "absolute_difference": 0.0,
+        "entire_detection_report_identical": true
+      },
+      "community_forensics/plain.jpg": {
+        "score_before": 0.0004591511678881943,
+        "score_after": 0.0004591511678881943,
+        "absolute_difference": 0.0,
+        "entire_detection_report_identical": true
+      },
+      "forensic_semantic/camera.jpg": {
+        "score_before": 0.3550532881279772,
+        "score_after": 0.3550532881279772,
+        "absolute_difference": 0.0,
+        "entire_detection_report_identical": true
+      },
+      "forensic_semantic/plain.jpg": {
+        "score_before": 0.38776426683130766,
+        "score_after": 0.38776426683130766,
+        "absolute_difference": 0.0,
+        "entire_detection_report_identical": true
+      }
+    },
+    "source_isolation": {
+      "predict": true,
+      "original_upload": true,
+      "load_engine": true,
+      "valid_threshold": true,
+      "validate_result": true,
+      "model_catalog.py": true,
+      "inference_runtime.py": true,
+      "inference_worker.py": true,
+      "two_model_inference.py": true,
+      "verify_assets.py": true,
+      "requirements.txt": true
+    }
+  },
+  "upload_limit": "20mb",
+  "extraction_timeout_seconds": 5,
+  "notes": [
+    "Extends exact live ui-v3.2 container; local website-examples files matched container hashes.",
+    "No model weights, inference, preprocessing, thresholds, fusion or detector-selection changes.",
+    "Local versus Azure scores differed by at most 6.61e-8. Azure before/after reports matched exactly.",
+    "Other chat training files remained untouched in the original Desktop checkout."
+  ]
 }

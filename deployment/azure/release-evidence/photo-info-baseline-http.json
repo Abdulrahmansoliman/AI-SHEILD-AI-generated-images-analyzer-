@@ -1,0 +1,369 @@
+{
+  "url": "https://ai-shield.blacktree-fcd1fcc5.swedencentral.azurecontainerapps.io",
+  "passed": true,
+  "metadata_enabled": false,
+  "records": {
+    "community_forensics/camera.jpg": {
+      "application": "AI Shield",
+      "model": "Community Forensics \u00b7 fine-tuned",
+      "model_id": "community_forensics",
+      "detector_id": "cf_finetune_v1_max_f1",
+      "identity": {
+        "detector_id": "cf_finetune_v1_max_f1",
+        "checkpoint_sha256": "51532d28870706a3c380a29889f634c556583bd62ed74775e5e610d5fd9d7b5f",
+        "threshold": 0.6339887976646423,
+        "operating_point": "validation_max_f1",
+        "device": "cpu",
+        "runtime_versions": {
+          "torch": "2.11.0+cpu",
+          "torchvision": "0.26.0+cpu",
+          "timm": "1.0.15",
+          "Pillow": "11.3.0"
+        }
+      },
+      "upload_sha256": "a3ba1829909031e603cbde4245435e7207da9f5f277eaa6e6ba53a684ccc70cc",
+      "prediction": "below_ai_threshold",
+      "ai_score": 0.0007009395048953593,
+      "decision_threshold": 0.6339887976646423,
+      "training_threshold": 0.6339887976646423,
+      "image_size": [
+        1024,
+        759
+      ],
+      "branches": {
+        "community_forensics": {
+          "name": "Community Forensics",
+          "score": 0.0007009395048953593,
+          "status": "Applied"
+        }
+      },
+      "features": [
+        {
+          "feature": "logit",
+          "value": -7.262388
+        }
+      ],
+      "note": "Research estimate, not proof of image origin. Branch scores represent different kinds of evidence."
+    },
+    "community_forensics/plain.jpg": {
+      "application": "AI Shield",
+      "model": "Community Forensics \u00b7 fine-tuned",
+      "model_id": "community_forensics",
+      "detector_id": "cf_finetune_v1_max_f1",
+      "identity": {
+        "detector_id": "cf_finetune_v1_max_f1",
+        "checkpoint_sha256": "51532d28870706a3c380a29889f634c556583bd62ed74775e5e610d5fd9d7b5f",
+        "threshold": 0.6339887976646423,
+        "operating_point": "validation_max_f1",
+        "device": "cpu",
+        "runtime_versions": {
+          "torch": "2.11.0+cpu",
+          "torchvision": "0.26.0+cpu",
+          "timm": "1.0.15",
+          "Pillow": "11.3.0"
+        }
+      },
+      "upload_sha256": "93b1480e83d758abaebe8afbaf02b13e6972c6e8a220ecd6b8701fa656a684a1",
+      "prediction": "below_ai_threshold",
+      "ai_score": 0.0004591511678881943,
+      "decision_threshold": 0.6339887976646423,
+      "training_threshold": 0.6339887976646423,
+      "image_size": [
+        1024,
+        759
+      ],
+      "branches": {
+        "community_forensics": {
+          "name": "Community Forensics",
+          "score": 0.0004591511678881943,
+          "status": "Applied"
+        }
+      },
+      "features": [
+        {
+          "feature": "logit",
+          "value": -7.685672
+        }
+      ],
+      "note": "Research estimate, not proof of image origin. Branch scores represent different kinds of evidence."
+    },
+    "forensic_semantic/camera.jpg": {
+      "application": "AI Shield",
+      "model": "AI Shield \u00b7 forensic + semantic",
+      "model_id": "forensic_semantic",
+      "detector_id": "adapted_full_20261026T132144Z_58c9dad3",
+      "identity": {
+        "run": "20261026T132144Z_58c9dad3",
+        "semantic_batch_size": 16,
+        "checkpoint_sha256": {
+          "effnet_adapted.pt": "8739e7c9583945fd1bd8e72886d7485d419e93e22e54f858b82e84021b53997e",
+          "semantic_adapted.pt": "03e04fbaca723c489aee664c62f93063511cd17503a295df3988539f4b3dd19e",
+          "adapted_full_calibrator.joblib": "09cbc8a8dbd6dd31c496365592401dd73ceae50dcc8b229e1dd88c1e1a16b121",
+          "adapted_full_fusion.joblib": "3fb3227d3403b795b7f38c4a7fccc63289b924f380beb4858514cbb6f01d213f"
+        }
+      },
+      "upload_sha256": "a3ba1829909031e603cbde4245435e7207da9f5f277eaa6e6ba53a684ccc70cc",
+      "prediction": "below_ai_threshold",
+      "ai_score": 0.3550532881279772,
+      "decision_threshold": 0.36611184909624206,
+      "training_threshold": 0.36611184909624206,
+      "image_size": [
+        1024,
+        759
+      ],
+      "branches": {
+        "effnet": {
+          "name": "Fine-tuned EfficientNet",
+          "score": 0.33853909751646055,
+          "status": "Applied"
+        },
+        "vae": {
+          "name": "Frozen VAE",
+          "score": 0.5822857142857143,
+          "status": "Applied"
+        },
+        "face_gate": {
+          "name": "Face detection",
+          "score": 0.0,
+          "status": "Applied"
+        },
+        "openforensics": {
+          "name": "OpenForensics",
+          "score": 0.5,
+          "status": "No valid face"
+        },
+        "semantic": {
+          "name": "Fine-tuned semantic attention",
+          "score": 0.12364473938941956,
+          "status": "Applied"
+        }
+      },
+      "features": [
+        {
+          "feature": "effnet_logit",
+          "value": -5.972304
+        },
+        {
+          "feature": "effnet_prob",
+          "value": 0.002542
+        },
+        {
+          "feature": "effnet_calibrated_prob",
+          "value": 0.338539
+        },
+        {
+          "feature": "vae_recon_error",
+          "value": 0.012556
+        },
+        {
+          "feature": "vae_recon_percentile",
+          "value": 0.582286
+        },
+        {
+          "feature": "face_present",
+          "value": 0.0
+        },
+        {
+          "feature": "num_faces",
+          "value": 0.0
+        },
+        {
+          "feature": "largest_face_ratio",
+          "value": 0.0
+        },
+        {
+          "feature": "face_confidence",
+          "value": 0.0
+        },
+        {
+          "feature": "openforensics_applicable",
+          "value": 0.0
+        },
+        {
+          "feature": "openforensics_prob_fake",
+          "value": 0.5
+        },
+        {
+          "feature": "semantic_vit_logit",
+          "value": -1.958359
+        },
+        {
+          "feature": "semantic_vit_prob",
+          "value": 0.123645
+        },
+        {
+          "feature": "semantic_attention_entropy",
+          "value": 0.985382
+        },
+        {
+          "feature": "semantic_attention_focus",
+          "value": 0.014806
+        },
+        {
+          "feature": "semantic_self_attention_entropy",
+          "value": 0.76594
+        },
+        {
+          "feature": "semantic_self_attention_focus",
+          "value": 0.232359
+        }
+      ],
+      "note": "Research estimate, not proof of image origin. Branch scores represent different kinds of evidence."
+    },
+    "forensic_semantic/plain.jpg": {
+      "application": "AI Shield",
+      "model": "AI Shield \u00b7 forensic + semantic",
+      "model_id": "forensic_semantic",
+      "detector_id": "adapted_full_20261026T132144Z_58c9dad3",
+      "identity": {
+        "run": "20261026T132144Z_58c9dad3",
+        "semantic_batch_size": 16,
+        "checkpoint_sha256": {
+          "effnet_adapted.pt": "8739e7c9583945fd1bd8e72886d7485d419e93e22e54f858b82e84021b53997e",
+          "semantic_adapted.pt": "03e04fbaca723c489aee664c62f93063511cd17503a295df3988539f4b3dd19e",
+          "adapted_full_calibrator.joblib": "09cbc8a8dbd6dd31c496365592401dd73ceae50dcc8b229e1dd88c1e1a16b121",
+          "adapted_full_fusion.joblib": "3fb3227d3403b795b7f38c4a7fccc63289b924f380beb4858514cbb6f01d213f"
+        }
+      },
+      "upload_sha256": "93b1480e83d758abaebe8afbaf02b13e6972c6e8a220ecd6b8701fa656a684a1",
+      "prediction": "likely_ai_generated",
+      "ai_score": 0.38776426683130766,
+      "decision_threshold": 0.36611184909624206,
+      "training_threshold": 0.36611184909624206,
+      "image_size": [
+        1024,
+        759
+      ],
+      "branches": {
+        "effnet": {
+          "name": "Fine-tuned EfficientNet",
+          "score": 0.3765304110590982,
+          "status": "Applied"
+        },
+        "vae": {
+          "name": "Frozen VAE",
+          "score": 0.5507142857142857,
+          "status": "Applied"
+        },
+        "face_gate": {
+          "name": "Face detection",
+          "score": 0.0,
+          "status": "Applied"
+        },
+        "openforensics": {
+          "name": "OpenForensics",
+          "score": 0.5,
+          "status": "No valid face"
+        },
+        "semantic": {
+          "name": "Fine-tuned semantic attention",
+          "score": 0.20325596630573273,
+          "status": "Applied"
+        }
+      },
+      "features": [
+        {
+          "feature": "effnet_logit",
+          "value": -4.647695
+        },
+        {
+          "feature": "effnet_prob",
+          "value": 0.009493
+        },
+        {
+          "feature": "effnet_calibrated_prob",
+          "value": 0.37653
+        },
+        {
+          "feature": "vae_recon_error",
+          "value": 0.011995
+        },
+        {
+          "feature": "vae_recon_percentile",
+          "value": 0.550714
+        },
+        {
+          "feature": "face_present",
+          "value": 0.0
+        },
+        {
+          "feature": "num_faces",
+          "value": 0.0
+        },
+        {
+          "feature": "largest_face_ratio",
+          "value": 0.0
+        },
+        {
+          "feature": "face_confidence",
+          "value": 0.0
+        },
+        {
+          "feature": "openforensics_applicable",
+          "value": 0.0
+        },
+        {
+          "feature": "openforensics_prob_fake",
+          "value": 0.5
+        },
+        {
+          "feature": "semantic_vit_logit",
+          "value": -1.366067
+        },
+        {
+          "feature": "semantic_vit_prob",
+          "value": 0.203256
+        },
+        {
+          "feature": "semantic_attention_entropy",
+          "value": 0.981478
+        },
+        {
+          "feature": "semantic_attention_focus",
+          "value": 0.015757
+        },
+        {
+          "feature": "semantic_self_attention_entropy",
+          "value": 0.722315
+        },
+        {
+          "feature": "semantic_self_attention_focus",
+          "value": 0.270176
+        }
+      ],
+      "note": "Research estimate, not proof of image origin. Branch scores represent different kinds of evidence."
+    }
+  },
+  "checks": [
+    {
+      "check": "queued_analysis",
+      "model": "community_forensics",
+      "seconds": 1.235
+    },
+    {
+      "check": "queued_analysis",
+      "model": "community_forensics",
+      "seconds": 0.281
+    },
+    {
+      "check": "queued_analysis",
+      "model": "forensic_semantic",
+      "seconds": 18.61
+    },
+    {
+      "check": "queued_analysis",
+      "model": "forensic_semantic",
+      "seconds": 3.015
+    },
+    {
+      "check": "queued_analysis",
+      "model": "community_forensics",
+      "seconds": 3.985
+    },
+    {
+      "check": "queued_analysis",
+      "model": "forensic_semantic",
+      "seconds": 15.515
+    }
+  ]
+}

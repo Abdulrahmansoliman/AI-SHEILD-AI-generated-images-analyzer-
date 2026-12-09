@@ -2,7 +2,7 @@
 
 **[Open the live two-model app](https://ai-shield.blacktree-fcd1fcc5.swedencentral.azurecontainerapps.io)**
 
-This directory preserves the serving source deployed on 8 December 2026. Choose
+This directory preserves the serving source deployed on 9 December 2026. Choose
 Community Forensics (fine-tuned) or the adapted forensic + semantic pipeline in
 the upload panel. These are separate detectors; their scores are not averaged.
 
@@ -142,7 +142,8 @@ python -m unittest discover -s tests -p 'test_*.py' -v
 python tests/verify_ui_http.py http://127.0.0.1:7861 path/to/fixture.jpg ui-check.json
 ```
 
-For a UI-only release, `Dockerfile.ui` extends the exact previous production
-image, copies the four UI/state files and example images, and verifies the unchanged model assets.
+For this photo-information release, `Dockerfile.ui` extends the exact previous
+production image, adds ExifTool, copies the changed UI/state files and metadata
+reader, and verifies the unchanged model assets.
 It requires access to the project's private Azure registry; the regular
 `Dockerfile` remains the route for a complete build from restored assets.

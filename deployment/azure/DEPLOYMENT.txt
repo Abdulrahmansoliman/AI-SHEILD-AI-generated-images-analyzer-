@@ -84,3 +84,59 @@ Clear no longer resets custom thresholds. Model switching deliberately selects
 that model's validation default. Tiny nonzero scores display as <0.01%; report
 scores retain full precision. Upload size remains 20 MB, CPU/memory stay 2/4 GiB,
 and replicas remain 0-1. First use after idle or a model switch may take longer.
+
+
+AI Shield photo information - deployed 9 December 2026
+
+Live: https://ai-shield.blacktree-fcd1fcc5.swedencentral.azurecontainerapps.io/
+Branch: codex/photo-information (isolated worktree)
+Implementation commit: 7b56068008fb58046460829d14e9ac94a7147cdc
+
+Added an expandable dark Photo information section beneath successful detection
+results, with camera/device, lens, capture date and software. Technical fields stay
+behind View details. GPS and sensitive technical identifiers are excluded. The
+same information is included in downloadable JSON reports.
+
+Reads EXIF/XMP from original upload bytes before image processing. ExifTool has
+a five-second timeout; failures do not block model predictions. Metadata is cached
+per session and content hash, reused across detector changes, and cleared on image
+replacement or removal. Revision guards prevent stale results. HTML is escaped
+and report staging files are cleaned up. Existing upload controls, examples and
+the 20 MB limit are preserved. C2PA is not integrated.
+
+Changed files under deployment/azure:
+- app.py: section output, metadata lifecycle, report attachment.
+- photo_information.py: extraction adapter, allowlist, caching, safe rendering.
+- workspace_state.py: per-session metadata cache and revision protection.
+- styles.css: compact dark disclosure styling and keyboard focus.
+- src/ai_shield_provenance.py: verbatim copy of the existing local module;
+  only extract_metadata is called, with GPS disabled and a five-second timeout.
+- Dockerfile, Dockerfile.ui, .dockerignore: ExifTool and module packaging.
+- tests/test_photo_information.py, tests/verify_photo_http.py: regression coverage.
+- README.md, DEPLOYMENT.txt, azure-deployment.json, release-evidence/: records.
+
+The preceding branch commit preserves the already-live ui-v3.2 example buttons
+and assets, missing from the older Git snapshot. No model files were edited.
+The other chat's uncommitted training work remains in its original checkout.
+
+Verification:
+- 32 tests passed: real timeout, extraction exceptions, present/absent metadata,
+  cache reuse, replacement, clearing, stale work, original files, escaping,
+  GPS exclusion, report downloads and temporary cleanup.
+- All 11 frozen artifact hashes passed. Detector-serving files and Python
+  dependencies are unchanged; predict and original_upload functions are unchanged.
+- Real Gradio HTTP sessions passed locally and in Azure: both detectors,
+  metadata-present and metadata-free images, threshold updates, repeated detector
+  switching, clearing, and JSON report downloads.
+- All four Azure before/after detection reports matched exactly after removing
+  the new photo_information field. Maximum AI-score difference: 0.0.
+- Browser review passed for upload, rendered result, photo disclosure, technical
+  details and switch invalidation. In-app browser download-event capture timed out;
+  actual downloadable JSON URLs were fetched successfully and verified over HTTP.
+- Azure deployment succeeded; replica ready/running with zero restarts.
+
+Recorded fields can be changed or removed. Missing EXIF and editing-software
+names do not establish AI generation. Metadata does not affect the AI score.
+
+Deployed image: aishield682eef22.azurecr.io/ai-shield@sha256:fe62646762c95c0e0c6ed66f579bc8aff3d62eaffb7c28ba538919c9dffc3def
+Rollback image: aishield682eef22.azurecr.io/ai-shield@sha256:14cb0464f7feceafa135364580e44b87d13d9483d84f10a3fb9fbfdcccc4da44
